@@ -194,8 +194,15 @@ async function undo(ctx: ChatCtx, changeId: unknown): Promise<Response> {
       return json(req, 200, { ok: false, error: "in_use", detail: `Other records now point at it (${refs.join(", ")}), so it cannot be removed.` });
     }
     if (plan === "delete") {
+      // A lead approved from the lead scout: its suggestion goes back to "to review" with its card.
+      const scouted = ch.table_name === "leads"
+        ? must<Row[]>(await db.from("lead_candidates").select("id, action_id").eq("lead_id", ch.row_id).eq("status", "approved")) : [];
       const n = must<Row[]>(await sameRow(db.from(ch.table_name).delete().eq("id", ch.row_id)).select("id"));
       if (!n.length) return changedSince();
+      for (const c of scouted) {
+        must(await db.from("lead_candidates").update({ status: "proposed", lead_id: null, decided_at: null, decided_by: null, decided_via: null }).eq("id", c.id).eq("status", "approved"));
+        if (c.action_id) must(await db.from("agent_actions").update({ status: "proposed", result: null, decided_at: null }).eq("id", c.action_id).eq("status", "applied"));
+      }
       result = "removed";
     } else {
       const n = must<Row[]>(await sameRow(db.from(ch.table_name).update({ archived: true }).eq("id", ch.row_id)).select("id"));
@@ -1227,8 +1234,8 @@ const TOOLS: Record<string, (t: Turn, input: Row) => Promise<Row>> = {
     // deno-lint-ignore no-explicit-any
     const rt = (globalThis as any).EdgeRuntime;
     if (rt?.waitUntil) rt.waitUntil(call); else await new Promise((r) => setTimeout(r, 300));
-    t.steps.push({ tool: "find_leads", kind: "note", ok: true, text: `Asked the lead scout for ${count} businesses${brief ? ` (${trimText(brief, 80)})` : ""}`, link: "#agents/approvals" });
-    t.links.push({ label: "Lead review", hash: "#agents/approvals", weight: 2 });
+    t.steps.push({ tool: "find_leads", kind: "note", ok: true, text: `Asked the lead scout for ${count} businesses${brief ? ` (${trimText(brief, 80)})` : ""}`, link: "#scout" });
+    t.links.push({ label: "Lead review", hash: "#scout", weight: 2 });
     return { ok: true, started: true, count, note: "The scout is searching now (a minute or two). Each business it verifies appears in the approvals list in the hub; nothing is added to Leads or sent until the owner approves." };
   },
 

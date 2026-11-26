@@ -543,7 +543,7 @@ async function scoutStatus(ctx: Ctx): Promise<Row> {
     settings: { scout_enabled: s.scout_enabled, scout_brief: s.scout_brief, scout_daily_max: s.scout_daily_max, scout_days: s.scout_days, scout_hour: s.scout_hour, scout_monthly_cap_usd: s.scout_monthly_cap_usd },
     spent_usd: list.reduce((a, r) => a + Number(r.cost_usd || 0), 0), cap_usd: Number(s.scout_monthly_cap_usd ?? 10),
     runs_this_month: list.filter((r) => r.status !== "capped").length,
-    last_run: list[0] ? { at: list[0].at, status: list[0].status, kept: (list[0].output as Row | null)?.kept ?? 0 } : null,
+    last_run: list[0] ? { at: list[0].at, status: list[0].status, kept: (list[0].output as Row | null)?.kept ?? 0, cost_usd: Number(list[0].cost_usd || 0) } : null,
     waiting: count ?? 0, schedule_now: due.why,
   };
 }

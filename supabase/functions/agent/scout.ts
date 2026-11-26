@@ -415,7 +415,7 @@ export async function linkPeek(db: SupabaseClient, token: string): Promise<Row> 
   if (bad && bad !== "used") return { ok: false, error: bad };
   const ids = row!.action === "approve_all" ? (row!.candidate_ids ?? []) : [row!.candidate_id];
   const items = must<Row[]>(await db.from("lead_candidates").select("id, business, suburb, industry, score, hook, status, lead_id").in("id", ids.filter(Boolean)));
-  return { ok: true, action: row!.action, used: Boolean(row!.used_at), expires_at: row!.expires_at, items: items.map((i) => ({ ...i, open: i.lead_id ? `${HUB}#leads/${i.lead_id}` : null })), hub: `${HUB}#agents/approvals` };
+  return { ok: true, action: row!.action, used: Boolean(row!.used_at), expires_at: row!.expires_at, items: items.map((i) => ({ ...i, open: i.lead_id ? `${HUB}#leads/${i.lead_id}` : null })), hub: `${HUB}#scout` };
 }
 
 /** Uses a link once (POST from the confirmation page's button). */
@@ -435,7 +435,7 @@ export async function linkApply(db: SupabaseClient, token: string, reason?: stri
     results.push({ ...d, open: "lead_id" in d && d.lead_id ? `${HUB}#leads/${d.lead_id}` : null });
   }
   await db.rpc("scout_link_result", { p_id: id, p_result: { at: new Date().toISOString(), results: results.map((r) => ({ ok: r.ok, status: r.status ?? r.error })) } });
-  return { ok: true, action: row!.action, results, hub: `${HUB}#agents/approvals` };
+  return { ok: true, action: row!.action, results, hub: `${HUB}#scout` };
 }
 
 const esc = (s: unknown) => String(s ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]!));
@@ -468,7 +468,7 @@ ${c.est_monthly_value ? `<div style="font-size:13px;color:#666">Worth to them: a
     lines.push(`${c.business} (${[c.suburb, c.industry].filter(Boolean).join(", ")}), fit ${c.score}/100\n  ${why}\n  Hook: ${c.hook ?? "-"}\n  Approve: ${yes}\n  Skip: ${no}`);
   }
   const all = await makeLink(db, "approve_all", member, { ids: cands.map((c) => c.id), run: cands[0].run_id ?? undefined });
-  const hub = `${HUB}#agents/approvals`;
+  const hub = `${HUB}#scout`;
   const html = `<div style="font-family:-apple-system,Segoe UI,Arial,sans-serif;max-width:560px;color:#111">
 <p style="font-size:15px">${esc(headline)}</p>
 <p style="font-size:13px;color:#666">Approving only adds the business to Leads. Nothing is sent to anyone. Each link opens a page with a button; links work once and last 7 days.</p>
