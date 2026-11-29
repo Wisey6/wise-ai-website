@@ -588,7 +588,7 @@ Deno.serve(async (req) => {
     }
 
     // The assistant's own actions and turns need to know who is asking.
-    const isChat = body.agent === "chat" || body.agent === "scout" || ["chat_rename", "chat_archive", "chat_delete", "undo", "memory_delete", "token_profile", "scout_decide", "scout_status", "scout_candidates", "scout_settings"].includes(String(body.action));
+    const isChat = body.agent === "chat" || body.agent === "scout" || ["chat_rename", "chat_archive", "chat_delete", "undo", "memory_delete", "token_profile", "scout_decide", "scout_status", "scout_candidates", "scout_settings", "scout_digest"].includes(String(body.action));
     let member: Member | null = null;
     if (isChat) {
       const { data: m, error: mErr } = await db.rpc("hq_member_for_user", { p_user_id: userId });
@@ -622,6 +622,14 @@ Deno.serve(async (req) => {
       // One id: the decision itself (as before); several: a list.
       if (body.candidate_ids === undefined) return json(req, 200, results[0]);
       return json(req, 200, { ok: results.every((r) => r.ok), results, approved: results.filter((r) => r.ok && r.status === "approved").length, rejected: results.filter((r) => r.ok && r.status === "rejected").length });
+    }
+    if (body.action === "scout_digest") {
+      // Owner only: the review email for these suggestions. Sends only with send:true; otherwise a preview with its links.
+      if (member!.role !== "owner") return json(req, 403, { ok: false, error: "owner_only" });
+      const ids = decideIds(body);
+      if (!ids) return json(req, 400, { ok: false, error: "bad_request", detail: "candidate_ids (1-50) are required" });
+      const n = ids.length;
+      return json(req, 200, { ok: true, ...await sendDigest(db, ids, `The lead scout found ${n} ${n === 1 ? "business" : "businesses"} for you to look at.`, body.send !== true) });
     }
     if (body.action === "scout_status") return json(req, 200, await scoutStatus(ctx));
     if (body.action === "scout_candidates") {

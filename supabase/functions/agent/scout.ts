@@ -441,9 +441,10 @@ export async function linkApply(db: SupabaseClient, token: string, reason?: stri
 const esc = (s: unknown) => String(s ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]!));
 
 /** Emails the owner the candidates (Resend, the PIN-reset sender) with Approve / Skip links. */
-export async function sendDigest(db: SupabaseClient, candidateIds: string[], headline: string): Promise<{ sent: boolean; why?: string }> {
+/** `preview` builds the same email and its one-use links but sends nothing (owner-only door, for checking). */
+export async function sendDigest(db: SupabaseClient, candidateIds: string[], headline: string, preview = false): Promise<{ sent: boolean; why?: string; preview?: Row }> {
   const apiKey = Deno.env.get("RESEND_API_KEY");
-  if (!apiKey) return { sent: false, why: "email_not_configured" };
+  if (!apiKey && !preview) return { sent: false, why: "email_not_configured" };
   // Only ever to the owner's notification address (settings.notify_email, the same one every hub
   // notice uses); the links are bound to the owner's member id.
   const { data: s } = await db.from("settings").select("notify_email").eq("id", 1).single();
@@ -453,9 +454,10 @@ export async function sendDigest(db: SupabaseClient, candidateIds: string[], hea
   const cands = must<Row[]>(await db.from("lead_candidates").select("*").in("id", candidateIds).eq("status", "proposed").order("score", { ascending: false }));
   if (!cands.length) return { sent: false, why: "nothing_to_send" };
   const member = String(owner.member_id);
-  const rows: string[] = [], lines: string[] = [];
+  const rows: string[] = [], lines: string[] = [], links: Row[] = [];
   for (const c of cands) {
     const [yes, no] = await Promise.all([makeLink(db, "approve", member, { candidate: c.id }), makeLink(db, "skip", member, { candidate: c.id })]);
+    links.push({ candidate_id: c.id, approve: yes, skip: no });
     const why = [c.score_reason, (c.observations ?? [])[0]?.text].filter(Boolean).join(" ");
     rows.push(`<tr><td style="padding:14px 0;border-top:1px solid #e6e6e6">
 <div style="font-size:16px;font-weight:600">${esc(c.business)}</div>
@@ -475,6 +477,7 @@ ${c.est_monthly_value ? `<div style="font-size:13px;color:#666">Worth to them: a
 <table style="width:100%;border-collapse:collapse">${rows.join("")}</table>
 <p style="margin-top:18px"><a href="${esc(all)}" style="color:#111;font-weight:600">Approve all ${cands.length}</a> &nbsp;·&nbsp; <a href="${esc(hub)}" style="color:#111">Open in the hub</a></p></div>`;
   const text = `${headline}\n\nApproving only adds the business to Leads. Nothing is sent to anyone.\n\n${lines.join("\n\n")}\n\nApprove all ${cands.length}: ${all}\nOpen in the hub: ${hub}\n`;
+  if (preview) return { sent: false, why: "preview", preview: { count: cands.length, links, approve_all: all, html_chars: html.length, text } };
   try {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST", headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
