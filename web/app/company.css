@@ -1,0 +1,63 @@
+/* Services and company pages (prefix: co-). Built on the tokens in site.css. */
+
+/* worked example: a numbered flow, step by step */
+.co-ex{border:1px solid var(--line);border-radius:28px;background:var(--mist);padding:var(--s5);max-width:860px;margin:0 auto}
+.co-ex .tag-example{margin-bottom:var(--s2)}
+.co-ex h3{font-family:var(--font-display);font-weight:900;font-size:clamp(22px,2.4vw,28px);letter-spacing:-.02em;color:var(--ink);line-height:1.15}
+.co-ex .co-ex-intro{margin-top:var(--s1);color:var(--body);font-size:16px;max-width:60ch}
+.co-flow{list-style:none;counter-reset:co;margin-top:var(--s3);display:grid;gap:0}
+.co-flow li{counter-increment:co;position:relative;padding:0 0 var(--s3) 52px}
+.co-flow li:last-child{padding-bottom:0}
+.co-flow li:before{content:counter(co);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--paper);border:2px solid var(--ink);display:grid;place-items:center;font:900 12px var(--font-display);color:var(--ink)}
+.co-flow li:after{content:"";position:absolute;left:15px;top:36px;bottom:4px;width:2px;background:var(--line)}
+.co-flow li:last-child:after{display:none}
+.co-flow b{display:block;font-family:var(--font-display);font-size:var(--t-xs);font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);padding-top:7px}
+.co-flow p{margin-top:4px;font-size:16px;color:var(--body);line-height:1.55;max-width:62ch}
+.co-ex .co-note{margin-top:var(--s3);font-size:13.5px;color:var(--muted)}
+
+/* plain ticked list used for "what you keep" and similar */
+.co-list{list-style:none;display:grid;gap:12px;margin-top:var(--s3)}
+.co-list li{position:relative;padding-left:30px;font-size:16px;color:var(--body);line-height:1.55}
+.co-list li b{color:var(--ink)}
+.co-list li:before{content:"";position:absolute;left:2px;top:6px;width:14px;height:8px;border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(-45deg)}
+.co-list.cross li:before{width:14px;height:2px;top:11px;border:0;background:var(--faint);transform:none}
+
+/* body copy blocks inside a section */
+.co-text{max-width:720px;margin:0 auto}
+.ctas.co-center{justify-content:center;margin-top:var(--s5)}
+.co-text p{color:var(--body);font-size:17px;line-height:1.65;margin-top:var(--s2)}
+.co-text p:first-child{margin-top:0}
+.co-text p b{color:var(--ink)}
+
+/* method detail: one block per step */
+.co-method{display:grid;gap:var(--s3)}
+.co-step{display:grid;grid-template-columns:200px 1fr;gap:var(--s5);border-top:2px solid var(--ink);padding-top:var(--s3)}
+.co-step .co-when{font-family:var(--font-display);font-size:var(--t-xs);font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.co-step h3{font-family:var(--font-display);font-weight:900;font-size:28px;letter-spacing:-.02em;color:var(--ink);margin-top:6px}
+.co-step p{color:var(--body);font-size:16.5px;line-height:1.6}
+.co-step dl{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s3);margin-top:var(--s3)}
+.co-step dt{font-family:var(--font-display);font-size:var(--t-xs);font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.co-step dd{margin-top:6px;font-size:15px;color:var(--body);line-height:1.55}
+
+/* group heading on the FAQ page */
+.co-group{max-width:820px;margin:var(--s8) auto var(--s3);scroll-margin-top:110px}
+.co-fgroup:first-of-type .co-group{margin-top:0}
+.co-group h2{font-family:var(--font-display);font-weight:900;font-size:clamp(24px,2.6vw,30px);letter-spacing:-.02em;color:var(--ink)}
+.co-jump{display:flex;flex-wrap:wrap;gap:var(--s1);margin-top:var(--s3)}
+.co-jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:600;color:var(--ink);transition:border-color .2s}
+.co-jump a:hover{border-color:var(--ink)}
+
+/* stack tiles */
+.co-stack .card h3 small{display:block;font-family:var(--font-body);font-weight:500;font-size:13px;letter-spacing:0;color:var(--muted);margin-top:4px}
+
+/* legal pages: the short version box */
+.co-legal .co-short{margin-top:var(--s3);padding:var(--s3);border-radius:20px;background:var(--mist);border:1px solid var(--line);color:var(--ink);font-size:17px}
+
+@media(max-width:860px){
+  .co-step{grid-template-columns:1fr;gap:var(--s2)}
+  .co-step dl{grid-template-columns:1fr;gap:var(--s2)}
+}
+@media(max-width:560px){
+  .co-ex{padding:var(--s3)}
+  .co-flow li{padding-left:46px}
+}
