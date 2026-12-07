@@ -6,12 +6,12 @@ import { INDUSTRIES } from "@/lib/site";
 
 export const metadata = {
   ...pageMeta({
-    title: "Wise AI: we build it inside your business | AI and automation, Brisbane",
+    title: "AI automation Brisbane, built inside your business | Wise AI",
     description:
-      "We work inside Brisbane businesses, learn how the work really gets done, then build the automations, AI agents and custom systems that fit it. On your accounts, and we stay until it runs.",
+      "We work inside Brisbane businesses, learn how the work gets done, then build the automations and AI agents that fit. On your accounts, and we stay on.",
     path: "/",
   }),
-  title: { absolute: "Wise AI: we build it inside your business | AI and automation, Brisbane" },
+  title: { absolute: "AI automation Brisbane, built inside your business | Wise AI" },
 };
 
 export default function Home() {

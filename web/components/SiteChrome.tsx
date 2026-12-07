@@ -12,9 +12,9 @@ import { NAV } from "@/lib/site";
 export function SiteChrome() {
   const path = usePathname();
   const nav = useRef<HTMLElement>(null);
-  const [open, setOpen] = useState(false);
-
-  useEffect(() => setOpen(false), [path]);
+  // The menu is open only for the page it was opened on, so it closes itself on navigation.
+  const [openAt, setOpenAt] = useState<string | null>(null);
+  const open = openAt === path;
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -74,7 +74,7 @@ export function SiteChrome() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/logo.svg" alt="Wise AI" width={112} height={28} />
       </Link>
-      <button className="burger" aria-expanded={open} aria-controls="site-links" onClick={() => setOpen((v) => !v)}>
+      <button className="burger" aria-expanded={open} aria-controls="site-links" onClick={() => setOpenAt(open ? null : path)}>
         <span className="sr">Menu</span>
         <i aria-hidden="true" />
       </button>
