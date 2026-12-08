@@ -45,7 +45,9 @@ export function SiteChrome() {
       ticking = false;
       const el = nav.current;
       if (!el) return;
-      const overHero = hero ? hero.getBoundingClientRect().bottom > 56 : false;
+      // A page marked data-dark keeps the dark bar all the way down.
+      const darkPage = !!document.querySelector("[data-dark]");
+      const overHero = darkPage || (hero ? hero.getBoundingClientRect().bottom > 56 : false);
       el.classList.toggle("light", !overHero);
       el.classList.toggle("dark-glass", overHero && window.scrollY > 8);
       if (!reduce && owl) {
