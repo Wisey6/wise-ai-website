@@ -14,8 +14,10 @@ body:has(.hm){background:#FFFFFF}
 .hm-hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,6vw,88px);align-items:center}
 .hm-hero h1{font-size:clamp(46px,7.4vw,104px);line-height:.95}
 .hm-lede{margin:26px 0 34px;font-size:clamp(19px,1.9vw,24px);line-height:1.4;color:var(--soft);max-width:22em}
-.hm-media{position:relative;border-radius:32px;overflow:hidden;aspect-ratio:4/5;background:#EEF0F2;box-shadow:0 40px 90px -50px rgba(10,14,17,.55)}
+.hm-media{position:relative;border-radius:32px;overflow:hidden;aspect-ratio:1/1;background:#EEF0F2;box-shadow:0 40px 90px -50px rgba(10,14,17,.55)}
 .hm-media img,.hm-media video{width:100%;height:100%;object-fit:cover;display:block}
+.hm-credit{position:absolute;right:10px;bottom:8px;font-size:10px;line-height:1.2;color:#fff;mix-blend-mode:difference;opacity:.8}
+.hm-credit a{color:inherit}
 .hm-media figcaption{position:absolute;left:18px;bottom:16px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.9);font-size:13px;font-weight:600;color:var(--inkx)}
 
 .hm-problem{background:var(--inkx);color:#E8EBED;padding:clamp(72px,10vw,140px) 0}
