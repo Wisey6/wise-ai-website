@@ -10,7 +10,7 @@ export const SITE = {
   country: "AU",
   tagline: "We build it inside your business. And stay until it runs.",
   description:
-    "Wise AI works inside Brisbane businesses: we learn how the work really gets done, then build the automations, AI agents and custom systems that fit it. On your own accounts, and we stay until it runs.",
+    "Wise AI works inside Brisbane businesses: we learn how the business really runs, then build what fits it, from content and ad campaigns to automations, AI agents and custom systems. Then we stay and keep it current.",
 } as const;
 
 export const NAV = [
@@ -21,10 +21,17 @@ export const NAV = [
   { href: "/articles", label: "Articles" },
 ] as const;
 
+// Two avenues, one method. Growth brings the work in; operations handles it once it arrives.
+export const AVENUES = [
+  { key: "growth", name: "Growth", line: "Content and ad campaigns that sound like your business." },
+  { key: "operations", name: "Operations", line: "The back end: automations, AI agents and custom systems." },
+] as const;
+
 export const SERVICES = [
-  { slug: "automations", name: "Automations", short: "Invoice chasing, reminders, data entry" },
-  { slug: "ai-agents", name: "AI agents", short: "Enquiries, bookings and follow-ups, 24/7" },
-  { slug: "business-operating-system", name: "Business operating system", short: "Everything connected, live, on one screen" },
+  { slug: "content-and-campaigns", name: "Content and campaigns", short: "Ad strategy, real content, campaigns", avenue: "growth" },
+  { slug: "automations", name: "Automations", short: "Invoice chasing, reminders, data entry", avenue: "operations" },
+  { slug: "ai-agents", name: "AI agents", short: "Enquiries, bookings and follow-ups, 24/7", avenue: "operations" },
+  { slug: "business-operating-system", name: "Business operating system", short: "Everything connected, live, on one screen", avenue: "operations" },
 ] as const;
 
 export const INDUSTRIES = [

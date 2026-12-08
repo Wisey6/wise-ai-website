@@ -2,13 +2,13 @@ import Link from "next/link";
 import { Cards, Close, PageHead, Section, Steps } from "@/components/blocks";
 import { SERVICE_PAGES } from "@/content/services";
 import { pageMeta } from "@/lib/meta";
-import { SERVICES } from "@/lib/site";
+import { AVENUES, SERVICES } from "@/lib/site";
 import "../company.css";
 
 export const metadata = pageMeta({
-  title: "Automations, AI agents and business systems",
+  title: "Services: campaigns, automations and AI agents",
   description:
-    "What Wise AI builds for Brisbane businesses: automations for admin, AI agents for enquiries and bookings, and a business operating system that connects it all.",
+    "What Wise AI does for Brisbane businesses: content and ad campaigns that bring the work in, and automations, AI agents and systems that handle it once it arrives.",
   path: "/services",
 });
 
@@ -17,9 +17,9 @@ export default function ServicesPage() {
     <>
       <PageHead
         eyebrow="Services"
-        title="From one task to"
-        dim="your whole operation."
-        lede="We build three kinds of things, and many businesses start with the first and add more over time. Every one is built on your own accounts, around how your business already works."
+        title="Two avenues."
+        dim="One way of working."
+        lede="Growth brings the work in. Operations handles it once it arrives. Both start the same way: we spend time inside your business, then build what fits it, on your own accounts."
         trail={[{ name: "Services", path: "/services" }]}
       >
         <div className="ctas" data-r>
@@ -28,19 +28,27 @@ export default function ServicesPage() {
         </div>
       </PageHead>
 
-      <Section tight>
-        <Cards
-          cols={3}
-          items={SERVICES.map((s, i) => {
-            const page = SERVICE_PAGES.find((p) => p.slug === s.slug)!;
-            return { href: `/services/${s.slug}`, kicker: `0${i + 1} · ${s.short}`, title: s.name, text: page.lede, more: "How it works" };
-          })}
-        />
-      </Section>
+      {AVENUES.map((a, n) => {
+        const list = SERVICES.filter((s) => s.avenue === a.key);
+        return (
+          <Section tight key={a.key} eyebrow={`Avenue 0${n + 1}`} title={`${a.name}.`} dim={a.line}>
+            <Cards
+              cols={list.length === 1 ? 2 : 3}
+              items={list.map((s) => {
+                const page = SERVICE_PAGES.find((p) => p.slug === s.slug)!;
+                return { href: `/services/${s.slug}`, kicker: s.short, title: s.name, text: page.lede, more: "How it works" };
+              })}
+            />
+          </Section>
+        );
+      })}
 
-      <Section eyebrow="Where to start" title="Start small." dim="Grow into one screen.">
+      <Section eyebrow="Where to start" title="Start where it hurts." dim="Add the rest later.">
         <div className="split">
           <div className="co-text" data-r>
+            <p>
+              <b>Content and campaigns</b> bring in more of the work you want, with a strategy and content built from your real business.
+            </p>
             <p>
               <b>Automations</b> take one repeated job off your plate: the invoice reminder, the booking confirmation, the timesheet that gets typed in twice. They are the quickest win and the lowest risk.
             </p>

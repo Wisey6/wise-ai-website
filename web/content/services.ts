@@ -32,6 +32,63 @@ const nameOf = (slug: Slug) => SERVICES.find((s) => s.slug === slug)!.name;
 
 export const SERVICE_PAGES: ServicePage[] = [
   {
+    slug: "content-and-campaigns",
+    name: nameOf("content-and-campaigns"),
+    metaTitle: "Content and ad campaigns, Brisbane",
+    metaDescription:
+      "Content and ad campaigns for Brisbane businesses, built from your real work, values and customers. Real strategy and visuals, not generic AI-looking ads.",
+    title: "Marketing that sounds like you,",
+    dim: "not like everyone else.",
+    lede: "We spend time inside your business before we make anything. Then we build the ad strategy, the content and the campaigns from what is actually true about you: your work, your people and what you stand for.",
+    what:
+      "Most small business marketing looks the same because it is made the same way: a template, a stock photo and a caption written by someone who has never met the owner. We work the other way round. We start on site, learn what your best customers value and why they chose you, and build the strategy from that. The content comes from your real business, and each campaign is built to bring in the kind of work you want more of. Then we keep it current, so it changes as your business does.",
+    problems: [
+      { title: "Ads that look like everyone else's", text: "The same stock photos and the same lines as the business down the road, so nobody remembers which one was yours." },
+      { title: "Content that looks machine-made", text: "Glossy, generic images and captions that customers scroll straight past because nothing in them is real." },
+      { title: "Posting with no plan", text: "A burst of posts when things are quiet, then nothing for a month when the work picks up." },
+      { title: "Spending without knowing what worked", text: "Money goes into boosted posts and ads, and nobody can say which enquiries came from them." },
+      { title: "Enquiries that go cold", text: "A campaign brings people in, then they wait two days for a reply and book someone else." },
+      { title: "A brand that does not match the business", text: "The website, the socials and the van all say something slightly different, and none of it sounds like you." },
+    ],
+    builds: [
+      { title: "Ad strategy", text: "Who you want more of, what to say to them and where to say it, written down in plain words before anything is made." },
+      { title: "Content from your real business", text: "Your jobs, your team and your place, not stock images. Shaped by your values and how you actually talk." },
+      { title: "Campaigns", text: "Built and run on the platforms your customers use, on your own ad accounts, with a budget you set." },
+      { title: "A look and voice that stay consistent", text: "A short guide to how your business looks and sounds, so every post, ad and page matches." },
+      { title: "Enquiries that land somewhere", text: "Every enquiry from a campaign goes straight into your system and gets an answer, so the ad spend is not wasted." },
+      { title: "Plain reporting", text: "What ran, what it cost and what enquiries came from it. No vanity numbers." },
+    ],
+    example: {
+      business: "A family-run landscaping business",
+      intro: "For example, here is how a campaign can come together for a small trade business that wants more full garden builds and fewer one-off mowing jobs.",
+      steps: [
+        { label: "On site", text: "We spend a day with the crew, look at finished jobs and ask recent customers why they chose the business." },
+        { label: "Strategy", text: "One page: who the campaign is for, the one thing to say, and where those customers spend their time." },
+        { label: "Content", text: "Photos and short clips of real jobs and the real crew, with words in the owner's own voice." },
+        { label: "Owner signs off", text: "Nothing goes out until the owner has seen it and agrees it sounds like them." },
+        { label: "Campaign runs", text: "Ads run on the business's own ad account. Each enquiry lands in the job system and gets a reply straight away." },
+        { label: "Review", text: "Each month we look at which enquiries turned into the right jobs, keep what worked and change what did not." },
+      ],
+      note: "An illustrative example with an invented business. Your strategy, content and channels are agreed with you on site.",
+    },
+    keeps: [
+      "Campaigns run on <b>your own ad accounts</b>, so the history and the audience stay with you.",
+      "You keep the <b>content and the brand guide</b> made for your business, as set out in our written agreement.",
+      "<b>Nothing is published</b> without your sign-off.",
+      "A plain record of <b>what ran, what it cost and what came from it</b>.",
+    ],
+    faqs: [
+      { q: "Do you use AI to make the content?", a: "We use AI where it saves time behind the scenes, such as research, drafts and reporting. What your customers see is built from your real business, checked by a person and signed off by you." },
+      { q: "Why does an engineering business do marketing?", a: "Because the two halves break each other when they are separate. An ad that brings enquiries nobody answers is wasted money. We build the campaign and the system that catches the enquiry as one job." },
+      { q: "Do I need both avenues?", a: "No. Some businesses start with content and campaigns, some with the back end. On the first day on site we work out where the biggest gain is and start there." },
+      { q: "Which platforms do you run campaigns on?", a: "The ones your customers actually use. We work that out with you on site and do not push a platform because it is the one we know." },
+      { q: "Can you promise results?", a: "No, and be careful of anyone who does. We agree what a good enquiry looks like, report honestly on what came in, and change the campaign when the numbers say to." },
+      { q: "What does it cost?", a: "It depends on the scope. We agree the scope and the price with you in writing before any work starts, and your ad budget is yours to set. The first 15 minute call is free." },
+    ],
+    industries: ["trades", "venues-hospitality"],
+    proof: { href: "/how-we-work", kicker: "Method", title: "How we work", text: "The same four steps for every job: on site, map, ship, and stay on to keep it current.", more: "See the method" },
+  },
+  {
     slug: "automations",
     name: nameOf("automations"),
     metaTitle: "Business automation in Brisbane",

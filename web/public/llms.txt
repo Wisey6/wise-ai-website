@@ -1,6 +1,6 @@
 # Wise AI
 
-> Wise AI is a small Brisbane business that works inside local businesses across South East Queensland, learns how the work really gets done, and builds the automations, AI agents and custom systems that fit it. Systems are built on the client's own accounts, and Wise AI stays on call after launch.
+> Wise AI is a small Brisbane business that works inside local businesses across South East Queensland, learns how the work really gets done, and builds what fits it across two avenues: growth (content and ad campaigns built from the real business) and operations (automations, AI agents and custom systems). Systems are built on the client's own accounts, and Wise AI stays on call after launch.
 
 Key facts:
 - Based in Brisbane, Queensland, Australia. Travels to clients across South East Queensland (Brisbane, Gold Coast, Sunshine Coast, Ipswich, Logan, Moreton Bay).
@@ -13,7 +13,7 @@ Key facts:
 
 ## Main pages
 - [How we work](https://wise-ai.au/how-we-work): the method, from day one on site to running the system
-- [Services](https://wise-ai.au/services): automations, AI agents, business operating system
+- [Services](https://wise-ai.au/services): content and campaigns, automations, AI agents, business operating system
 - [Industries](https://wise-ai.au/industries): what we build for each kind of business
 - [Examples](https://wise-ai.au/examples): step-by-step walk-throughs of how a system can work (illustrative, not client results)
 - [Work](https://wise-ai.au/work): anonymous case studies
