@@ -1,138 +1,125 @@
 import Image from "next/image";
 import Link from "next/link";
-import { HomeMotion } from "@/components/home/HomeMotion";
-import { AdMock, ChatMock, DashMock, JobBoardMock, SiteMock, StepsLine } from "@/components/home/Mocks";
-import { Showcase } from "@/components/home/Showcase";
+import { HeroVideo } from "@/components/home/HeroVideo";
 import { pageMeta } from "@/lib/meta";
 import "./home.css";
 
-const TITLE = "Wise AI: built inside your business, Brisbane";
+const TITLE = "Wise AI: get your evenings back | Brisbane";
 
 export const metadata = {
   ...pageMeta({
     title: TITLE,
     description:
-      "Wise AI works inside Brisbane businesses and builds what fits: custom apps, websites, AI agents, automations and campaigns. See the work, then book a call.",
+      "We come into your Brisbane business, find the admin eating your week, and build the system that does it for you. Then we stay. Book a free 15 minute call.",
     path: "/",
   }),
   title: { absolute: TITLE },
 };
 
-const KINDS = ["Custom apps", "Websites", "AI agents", "Automations", "Online tools", "Content", "Campaigns", "Business systems"];
+// Real builds only. Client details are hidden in every screenshot.
+const WORK = [
+  { slug: "venue-operating-system", src: "/work/venue-os.jpg", name: "A venue on one screen", line: "Bookings, takings and rosters in one place the owners can ask.", wide: true },
+  { slug: "sticker-studio", src: "/work/sticker-customizer.png", name: "A shop that quotes itself", line: "Customers design, price and pay without a phone call." },
+  { slug: "practice-website", src: "/work/practice-site.jpg", name: "A site the practice owns", line: "No more monthly website-builder fees." },
+];
+
+const WINS = [
+  "Calls answered and jobs booked while you work.",
+  "Quotes and invoices out the same day.",
+  "One screen that shows how the business is going.",
+  "Marketing that sounds like you, not like everyone else.",
+];
 
 export default function Home() {
   return (
-    <div className="hx" data-dark>
-      <HomeMotion />
-
-      <section className="hx-hero">
-        <div className="hx-aura" aria-hidden="true" />
-        <div className="hx-wrap hx-hero-copy">
-          <span className="hx-eyebrow">Forward deployed engineering · Brisbane</span>
-          <h1>
-            We build <em>inside</em> your business.
-          </h1>
-          <p>We come in, learn how you really work, and build what fits. Then we stay.</p>
-          <div className="hx-ctas">
-            <Link className="hx-btn" href="/book">Book a 15 minute call</Link>
-            <a className="hx-btn ghost" href="#work">See the work</a>
-          </div>
-        </div>
-        <div className="hx-collage" aria-hidden="true">
-          <div className="hx-float left"><ChatMock /></div>
-          <div className="hx-screen">
-            <Image src="/work/venue-os.jpg" alt="" width={3200} height={2000} sizes="(max-width: 900px) 94vw, 900px" priority />
-          </div>
-          <div className="hx-float right"><DashMock /></div>
-        </div>
-      </section>
-
-      <div className="hx-marquee" aria-hidden="true">
-        <div>
-          {[...KINDS, ...KINDS].map((k, i) => (
-            <span key={i}>{k}</span>
-          ))}
-        </div>
-      </div>
-
-      <section className="hx-sec" id="work">
-        <div className="hx-wrap">
-          <header className="hx-head">
-            <span className="hx-eyebrow">The work</span>
-            <h2>Built for one business <em>at a time.</em></h2>
-          </header>
-          <Showcase />
-          <div className="hx-center">
-            <Link className="hx-btn ghost" href="/work">All case studies</Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="hx-sec">
-        <div className="hx-wrap">
-          <header className="hx-head">
-            <span className="hx-eyebrow">What we can build for you</span>
-            <h2>Whatever the business <em>needs next.</em></h2>
-          </header>
-          <div className="hx-bento">
-            <Link className="hx-tile hx-glow wide" href="/services/business-operating-system">
-              <div className="hx-tile-vis"><JobBoardMock /></div>
-              <h3>Custom apps and systems</h3>
-              <p>Your whole operation on one screen.</p>
-            </Link>
-            <Link className="hx-tile hx-glow" href="/services/ai-agents">
-              <div className="hx-tile-vis"><ChatMock /></div>
-              <h3>AI agents and automations</h3>
-              <p>Answered, booked and followed up. Day and night.</p>
-            </Link>
-            <Link className="hx-tile hx-glow" href="/work/sticker-studio">
-              <div className="hx-tile-vis"><SiteMock /></div>
-              <h3>Websites and online tools</h3>
-              <p>Sites that quote, book and sell.</p>
-            </Link>
-            <Link className="hx-tile hx-glow wide" href="/services/content-and-campaigns">
-              <div className="hx-tile-vis"><AdMock /></div>
-              <h3>Content, brand and campaigns</h3>
-              <p>Made from your real business. Never generic.</p>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="hx-sec">
-        <div className="hx-wrap">
-          <header className="hx-head">
-            <span className="hx-eyebrow">How we work</span>
-            <h2>Engineers in the room. <em>Not a product in a box.</em></h2>
-          </header>
-          <StepsLine />
-          <div className="hx-center">
-            <Link className="hx-btn ghost" href="/how-we-work">How we work</Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="hx-sec">
-        <div className="hx-wrap hx-try hx-glow">
+    <div className="hm">
+      <section className="hm-hero">
+        <div className="hm-wrap hm-hero-grid">
           <div>
-            <span className="hx-eyebrow">Try it</span>
-            <h2>Talk to an assistant. <em>Watch it book the job.</em></h2>
-            <div className="hx-ctas">
-              <Link className="hx-btn" href="/demo">Try the live demo</Link>
-            </div>
+            <h1>Get your evenings back.</h1>
+            <p className="hm-lede">We come into your business, find the admin eating your week, and build the system that does it for you.</p>
+            <Link className="hm-btn" href="/book">Book a 15 minute call</Link>
+            <p className="hm-small">Free. No pitch. We tell you plainly if we can help.</p>
           </div>
-          <ChatMock big />
+          <HeroVideo />
         </div>
       </section>
 
-      <section className="hx-close">
-        <div className="hx-aura low" aria-hidden="true" />
-        <div className="hx-wrap">
-          <h2>Let&apos;s build <em>yours.</em></h2>
-          <p>Fifteen minutes. We will tell you plainly whether we can help.</p>
-          <div className="hx-ctas">
-            <Link className="hx-btn" href="/book">Book a 15 minute call</Link>
+      <section className="hm-problem">
+        <div className="hm-wrap">
+          <ul>
+            <li data-r>The phone rings while you are on the tools.</li>
+            <li data-r>Quotes and invoices wait until Sunday night.</li>
+            <li data-r>The same job gets typed into three places.</li>
+          </ul>
+          <p data-r>You did not start a business to do paperwork.</p>
+        </div>
+      </section>
+
+      <section className="hm-sec">
+        <div className="hm-wrap">
+          <header className="hm-head" data-r>
+            <h2>We do not sell you software and leave.</h2>
+            <p>We work alongside you, in your business, and build around how you already work.</p>
+          </header>
+          <div className="hm-work">
+            {WORK.map((w) => (
+              <Link className={`hm-card${w.wide ? " wide" : ""}`} href={`/work/${w.slug}`} key={w.slug} data-r>
+                <div className="hm-shot">
+                  <Image src={w.src} alt={`${w.name}: a real build. Client details are hidden.`} fill sizes="(max-width: 900px) 92vw, 60vw" />
+                </div>
+                <h3>{w.name}</h3>
+                <p>{w.line}</p>
+              </Link>
+            ))}
           </div>
+          <p className="hm-more" data-r>
+            <Link href="/work">See all the work</Link>
+          </p>
+        </div>
+      </section>
+
+      <section className="hm-sec hm-plan">
+        <div className="hm-wrap">
+          <header className="hm-head" data-r>
+            <h2>Three steps.</h2>
+          </header>
+          <ol>
+            <li data-r>
+              <span>1</span>
+              <h3>We visit.</h3>
+              <p>One day on site, watching how the work really gets done.</p>
+            </li>
+            <li data-r>
+              <span>2</span>
+              <h3>We build.</h3>
+              <p>Your first system, running on your own accounts.</p>
+            </li>
+            <li data-r>
+              <span>3</span>
+              <h3>We stay.</h3>
+              <p>We keep it working and keep it up to date.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section className="hm-sec">
+        <div className="hm-wrap hm-wins">
+          <h2 data-r>What you get.</h2>
+          <ul>
+            {WINS.map((w) => (
+              <li key={w} data-r>{w}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="hm-close">
+        <div className="hm-wrap">
+          <p className="hm-cost" data-r>Every week it stays the same, the work you are best at waits behind the work you hate.</p>
+          <h2 data-r>Let&apos;s get your week back.</h2>
+          <Link className="hm-btn" href="/book" data-r>Book a 15 minute call</Link>
         </div>
       </section>
     </div>
