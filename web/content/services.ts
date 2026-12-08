@@ -109,7 +109,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     ],
     builds: [
       { title: "Answer and qualify enquiries", text: "Replies to website, email and message enquiries straight away, answers the common questions, and captures the details of every real lead." },
-      { title: "Take bookings and cut no-shows", text: "Books into your real calendar, confirms, and sends reminders so fewer people forget to turn up." },
+      { title: "Take bookings and send reminders", text: "Books into your real calendar, confirms, and sends reminders so fewer people forget to turn up." },
       { title: "Missed-call text back", text: "When a call is missed, the caller gets a text straight away offering a time or a call back, so the job is not lost to the next business." },
       { title: "Follow up, every time", text: "Chases quotes, leads and reviews on a schedule you set, in your voice." },
       { title: "Quote, invoice and chase payment", text: "Builds an estimate from a few answers, sends the quote or invoice, and follows up on what is unpaid, with your sign-off where you want it." },
@@ -198,7 +198,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       { q: "Is this a software product I subscribe to?", a: "No. We are not selling software. We build the system around your business, on your own accounts, and you own it. There is no licence fee to us for using your own system." },
       { q: "How is this different from a dashboard tool?", a: "A dashboard tool shows charts from the data you feed it. We connect the data at the source, build the screens around the questions you actually ask, add an assistant you can talk to, and automate the fixes. And we stay to keep it running." },
       { q: "Can I use ChatGPT or Claude with it?", a: "Yes. The assistant can be built right in, or connected to the AI you already use, so you can ask questions of your own business data where you already work." },
-      { q: "How long does it take?", a: "The first module goes live within the first ten days. The full system is built in stages, highest-value and lowest-risk first, so your team is using it from the first fortnight." },
+      { q: "How long does it take?", a: "The first module goes live within about ten days. The full system is built in stages, highest-value and lowest-risk first, so your team is using something real early." },
       { q: "What if a tool cannot be connected?", a: "We find that out on site, before we build. Sometimes there is an export we can use, sometimes a small change of tool makes sense. We tell you plainly either way." },
       { q: "Who owns it?", a: "You do: the accounts, the database, the code and the logins. If we ever stopped working together, it keeps running and another developer can take it over." },
     ],

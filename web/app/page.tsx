@@ -53,7 +53,7 @@ export default function Home() {
       <Section id="how" eyebrow="How we work" title="Engineers in your business." dim="Not consultants.">
         <Steps />
         <Compare
-          them="Typical AI agency"
+          them="The usual approach"
           rows={[
             ["What you get", "A strategy deck", "A working system"],
             ["Where the work happens", "Video calls", "In your business"],
@@ -83,7 +83,7 @@ export default function Home() {
             </div>
           </div>
           <div className="panel" data-r>
-            <span className="tag-example">Real build · concreting</span>
+            <span className="tag-real">Real build · concreting</span>
             <h3>SiteWise</h3>
             <ul>
               <li>Jobs, pours and crews planned in one place</li>
@@ -153,7 +153,7 @@ export default function Home() {
         />
       </Section>
 
-      <Section eyebrow="Real examples" title="See how it can work." dim="Then try it.">
+      <Section eyebrow="See it working" title="See how it can work." dim="Then try it.">
         <Cards
           cols={3}
           items={[

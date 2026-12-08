@@ -116,7 +116,7 @@ export const INDUSTRY_PAGES: Industry[] = [
     faqs: [
       { q: "Will it work with our booking system and point of sale?", a: "We start with what you already use and connect to it where it allows. Where a system has no way in, we find the simplest workaround and explain the trade-off before building anything." },
       { q: "Can it handle pay rates and award rules for rosters?", a: "We keep your existing rostering and payroll system as the record for pay and award rules. What we build drafts rosters and fills gaps; it does not replace the system that calculates pay. We do not give workplace or legal advice." },
-      { q: "Can guests book parties and functions themselves, deposit included?", a: "Yes, and it is a common first build: a booking form or assistant that checks real availability, takes the deposit through your own checkout and passes the details to the floor and the kitchen." },
+      { q: "Can guests book parties and functions themselves, deposit included?", a: "Yes, and it makes a good first build: a booking form or assistant that checks real availability, takes the deposit through your own checkout and passes the details to the floor and the kitchen." },
       { q: "What happens when the assistant does not know an answer?", a: "It says so, takes the guest's details and passes the question to your team. It only answers from information you have approved, such as hours, packages and prices." },
       { q: "We are a single cafe, not a big venue. Is this for us?", a: "It can be. Smaller venues often start with one thing, such as enquiries answered after hours or takings reconciled each night. If it is not worth building, we will tell you on the first call." },
       { q: "What does it cost?", a: COST },
@@ -166,7 +166,7 @@ export const INDUSTRY_PAGES: Industry[] = [
       { q: "Where is patient information stored?", a: "In your own practice management system and accounts. We design each build so health information is not copied anywhere it does not need to be, and we work within the Australian Privacy Principles. Your privacy obligations stay with your practice, so check anything specific with your own adviser." },
       { q: "Does it work with Cliniko or our practice software?", a: "We connect to what you already use where it offers a way in, and Cliniko is one widely used example. If your software has no way in, we tell you what is possible before building anything." },
       { q: "Will the assistant give clinical advice?", a: "No. It answers practical questions from information you approve, such as hours, fees, referrals and parking, and passes anything clinical to a practitioner." },
-      { q: "Can patients reply to a reminder to cancel or rebook?", a: "Yes, it is a common build. A reply frees the slot, follows your cancellation policy, and can offer the time to patients on your waitlist." },
+      { q: "Can patients reply to a reminder to cancel or rebook?", a: "Yes. A reply frees the slot, follows your cancellation policy, and can offer the time to patients on your waitlist." },
       { q: "We are a small practice with one receptionist. Is it worth it?", a: "Small practices often feel it most, because one person is answering the phone, greeting patients and doing the admin at once. On the first call we will tell you honestly whether there is enough to build." },
       { q: "What does it cost?", a: COST },
     ],
@@ -213,7 +213,7 @@ export const INDUSTRY_PAGES: Industry[] = [
     faqs: [
       { q: "Is client information safe?", a: "Everything is built on your own accounts, and client data stays in the systems you already use. Access is limited to the people who need it, and we explain where each piece of information goes before anything is switched on." },
       { q: "Will it send things to clients without anyone checking?", a: "Only what you agree to. Most firms keep a person approving anything client-facing that is not routine, such as advice, fees or engagement terms. Reminders and acknowledgements can go on their own." },
-      { q: "Does it work with Xero, MYOB or our practice software?", a: "We start with what you use. Xero and MYOB are common examples of what we connect to, along with Google Workspace and Microsoft 365. If a system has no way in, we tell you before building." },
+      { q: "Does it work with Xero, MYOB or our practice software?", a: "We start with what you use. Tools such as Xero, MYOB, Google Workspace and Microsoft 365 can usually be connected, and we confirm yours before building. If a system has no way in, we tell you before building." },
       { q: "Is this for law firms and real estate as well as accountants?", a: "Yes, and for bookkeepers and consultancies. The common thread is enquiries, documents, meetings and invoices. Conflict checks, advice and anything that needs professional judgement stay with your people." },
       { q: "Can it write up our meetings?", a: "It can turn a meeting into notes, tasks and a draft follow-up, with the client's agreement to record. A person reviews it before anything is sent or filed as final." },
       { q: "What does it cost?", a: COST },

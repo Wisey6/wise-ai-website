@@ -138,7 +138,7 @@ export const DEMO_BUSINESSES: DemoBusiness[] = [
       ],
       policies: [
         "Please arrive 5 minutes early for the first visit.",
-        "Cancellations with less than 24 hours notice may be charged at half the fee.",
+        "Cancellations with less than 24 hours' notice may be charged at half the fee.",
         "The assistant does not give medical advice and does not ask about symptoms or health history. The physio covers that at the appointment. If someone describes an emergency, tell them to call 000.",
       ],
       slots: [

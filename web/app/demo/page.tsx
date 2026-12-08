@@ -33,7 +33,7 @@ export default function DemoPage() {
           <div className="dm-after" data-r>
             <span className="tag-example">Example</span>
             <p>
-              <b>This is a sample.</b> The businesses, prices and times are made up, and nothing you type is saved. Yours would run on your real calendar, prices and
+              <b>This is a sample.</b> The businesses, prices and times are made up, and we do not store what you type: messages go to our AI provider only to generate the reply. Use a made-up name and phone number. Yours would run on your real calendar, prices and
               rules, on your own accounts, and hand anything tricky to a person. Read more about <Link href="/services/ai-agents">AI agents</Link> or{" "}
               <Link href="/how-we-work">how we work</Link>.
             </p>

@@ -43,7 +43,7 @@ export default function WorkPage() {
             </div>
           </div>
           <div className="panel" data-r>
-            <span className="tag-example">Real build · concreting</span>
+            <span className="tag-real">Real build · concreting</span>
             <h3>What it covers</h3>
             <ul>
               <li>Jobs, pours, crews and rostering</li>

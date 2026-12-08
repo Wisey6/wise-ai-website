@@ -200,7 +200,7 @@ export const LOCATION_PAGES: Location[] = [
     ],
     examples: ["phone-timesheets-payroll-ready", "job-done-invoice-and-review"],
     service: "business-operating-system",
-    proof: { href: "/work/sitewise", label: "SiteWise, a system built for one concreting business" },
+    proof: { href: "/work/sitewise", label: "SiteWise, built for one concreting business and not for sale" },
     faqs: [
       { q: "Do you have an office in Ipswich?", a: "No. We are based in Brisbane and travel to Ipswich for the on-site work, and back again for launch." },
       { q: "We are a workshop, not one of your four industries. Can you help?", a: "Often, yes. Workshops, manufacturers and transport businesses share the same patterns: jobs, people, hours and invoices. On the first call we will tell you honestly whether it is a fit." },
@@ -291,7 +291,7 @@ export const LOCATION_PAGES: Location[] = [
     ],
     examples: ["missed-call-booked-job", "after-hours-enquiry-answered"],
     service: "business-operating-system",
-    proof: { href: "/work/sitewise", label: "SiteWise, a system built for one concreting business" },
+    proof: { href: "/work/sitewise", label: "SiteWise, built for one concreting business and not for sale" },
     faqs: [
       { q: "Do you have an office in Moreton Bay?", a: "No. We are based in Brisbane and travel north for the on-site work, from Redcliffe to Caboolture and everywhere in between." },
       { q: "We are a new business. Is it too early?", a: "Sometimes it is the best time, because it is easier to set up good systems before habits form. Sometimes it is too early, and we will tell you that on the first call." },

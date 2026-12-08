@@ -17,7 +17,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
     id: "ownership",
     title: "Ownership and data",
     items: [
-      { q: "Who owns what you build?", a: "You do. The accounts, the database, the code and the logins are yours from day one. If we ever stopped working together, the system keeps running and another developer can take it over." },
+      { q: "Who owns what you build?", a: "You do. The system runs on your accounts and logins, and the code written for your business is yours, as set out in our written agreement. If we ever stopped working together, the system keeps running and another developer can take it over." },
       { q: "Where is my data kept?", a: "In your own tools and in accounts you own, such as your own database. We do not copy your data into a platform of ours." },
       { q: "Who can see my business data?", a: "Your team, with access set per person, and us while we build and support the system. We treat everything we see in your systems as confidential." },
       { q: "What about patient or client privacy?", a: "Sensitive information stays in your own systems. For clinics, patient information stays in the clinic's own systems and we work within the Australian Privacy Principles. We do not give legal advice, so check anything specific with your adviser." },
@@ -39,7 +39,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
     items: [
       { q: "Will AI make mistakes with my customers?", a: "It can, which is why we design for it. Agents work from your real information and rules, answer only what they are set up to answer, and hand anything else to a person. Anything that sends money, makes a promise or would be costly to get wrong waits for a person to approve it, and every conversation is logged." },
       { q: "What is an AI agent?", a: "A team member that lives inside your software. It reads enquiries, bookings and records, makes decisions within rules you set, and does the repetitive work day and night. Unlike a chatbot, it is wired into your tools, so the booking is actually made." },
-      { q: "Can I try one?", a: "Yes. The live demo on this site lets you chat with a sample assistant for an invented business. Please do not enter personal information into it." },
+      { q: "Can I try one?", a: "Yes. The live demo on this site lets you chat with a sample assistant for an invented business. Use a made-up name and phone number, not real personal details." },
       { q: "Which AI do you use?", a: "We build agents on Claude by default. The assistant in a business operating system can also connect to the AI you already use, such as ChatGPT or Claude." },
     ],
   },

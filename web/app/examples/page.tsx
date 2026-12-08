@@ -14,7 +14,7 @@ export const metadata = pageMeta({
 });
 
 const CASE: Record<string, { href: string; label: string }> = {
-  trades: { href: "/work/sitewise", label: "See SiteWise, a real build" },
+  trades: { href: "/work/sitewise", label: "See SiteWise, built for one business and not for sale" },
   "venues-hospitality": { href: "/work/venue-operating-system", label: "See the venue case study" },
   "clinics-allied-health": { href: "/work/practice-website", label: "See the practice website build" },
   "professional-services": { href: "/work/quote-generator", label: "See the quote generator build" },

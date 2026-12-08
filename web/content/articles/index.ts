@@ -33,7 +33,7 @@ const ALL: Article[] = [
     date: "2026-12-01",
     readingTime: 5,
     related: {
-      service: { href: "/services/automations", label: "Automations", note: "Where most businesses start" },
+      service: { href: "/services/automations", label: "Automations", note: "A sensible place to start" },
       proof: { href: "/work/venue-operating-system", label: "Venue operating system", note: "A case study, built lowest-risk first" },
     },
   },
@@ -62,7 +62,7 @@ const ALL: Article[] = [
     readingTime: 5,
     related: {
       service: { href: "/services/business-operating-system", label: "Business operating system", note: "Everything connected, on one screen" },
-      proof: { href: "/work/sitewise", label: "SiteWise", note: "A custom app built for one concreting business" },
+      proof: { href: "/work/sitewise", label: "SiteWise", note: "Built for one concreting business, not for sale" },
     },
   },
   {

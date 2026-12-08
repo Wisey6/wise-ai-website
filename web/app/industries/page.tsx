@@ -52,8 +52,8 @@ export default function IndustriesPage() {
             roster and money to chase. On a 15 minute call we will ask how your week runs and tell you plainly whether we are a fit.
           </p>
           <p>
-            For real projects rather than examples, see <Link href="/work">our work</Link>, including <Link href="/work/sitewise">SiteWise</Link>, a system built for one
-            concreting business.
+            For real projects rather than examples, see <Link href="/work">our work</Link>, including <Link href="/work/sitewise">SiteWise</Link>, built for one
+            concreting business and not for sale.
           </p>
         </div>
       </Section>

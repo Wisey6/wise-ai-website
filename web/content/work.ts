@@ -67,7 +67,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     owns: [
       "Built on the business's own accounts, like everything we build.",
       "Shaped around that business's jobs, crews and paperwork, not a template.",
-      "It belongs to that business. We do not sell it, licence it or set it up for anyone else.",
+      "It belongs to that business. We do not sell it, license it or set it up for anyone else.",
     ],
     service: { href: "/services/business-operating-system", label: "Business operating system" },
     industry: { href: "/industries/trades", label: "Trades" },
@@ -79,12 +79,12 @@ export const CASE_STUDIES: CaseStudy[] = [
     kicker: "Business operating system · family entertainment venue, regional QLD",
     title: "A whole venue, connected into one system.",
     dim: "Giving the owners their time back.",
-    lede: "A multi-attraction family entertainment venue (bowling, arcade, café, parties and leagues), run hands-on by its two owners. We ran a structured audit, then connected the venue's systems into one operating system, highest-value, lowest-risk work first.",
+    lede: "A multi-attraction family entertainment venue (bowling, arcade, cafe, parties and leagues), run hands-on by its two owners. We ran a structured audit, then connected the venue's systems into one operating system, highest-value, lowest-risk work first.",
     metaTitle: "Venue operating system: a family entertainment venue",
     metaDescription:
       "How we audited a regional Queensland family entertainment venue and connected leagues, party bookings, rostering and reporting into one live operating system.",
     summary:
-      "Bowling, arcade, café, parties and leagues, connected into one live screen the owners can check and ask questions of. Four modules live.",
+      "Bowling, arcade, cafe, parties and leagues, connected into one live screen the owners can check and ask questions of. Four modules live.",
     arc: {
       before:
         "The venue was run hands-on by its two owners. They wanted it to run more efficiently, with less repetitive manual work, so they could step back from the day-to-day.",
@@ -175,7 +175,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       caption: "The live site. The practice name and details are blurred.",
     },
     owns: ["The site is live on the practice's own domain.", "The practice pays only for its domain and hosting.", "No platform subscription to keep paying."],
-    service: { href: "/services/automations", label: "Automations" },
+    service: { href: "/services", label: "Services" },
     industry: { href: "/industries/clinics-allied-health", label: "Clinics and allied health" },
   },
   {

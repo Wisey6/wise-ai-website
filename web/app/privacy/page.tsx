@@ -37,7 +37,7 @@ export default function PrivacyPage() {
           <li>Anything you choose to tell us in your message, such as what you would like help with</li>
           <li>Basic technical information your browser sends, such as browser type and the page that referred you</li>
         </ul>
-        <p>When you use the live demo, we collect the messages you type into it, so that a reply can be generated. Please do not enter personal information into the demo: it is a sample assistant for an invented business.</p>
+        <p>When you use the live demo, we collect the messages you type into it, so that a reply can be generated. Please use a made-up first name and phone number in the demo and do not enter real personal details: it is a sample assistant for an invented business.</p>
         <p>
           We do not collect payment details through this website. There are no advertising pixels or tracking cookies on this site. We use Vercel Web Analytics and Vercel Speed Insights to count page visits and measure how quickly pages load. They do not use cookies and do not build a personal profile of you.
         </p>

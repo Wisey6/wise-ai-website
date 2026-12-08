@@ -390,7 +390,7 @@ export function DemoChat() {
                 </button>
               </div>
               <div className="dm-meta" id="dm-hint">
-                <span>Sample only. Please don&apos;t enter personal details.</span>
+                <span>Sample only. Use a made-up name and number.</span>
                 <span className={`dm-keys${left < 80 ? " warn" : ""}`}>{left < 80 ? `${left} characters left` : "Enter to send, Shift+Enter for a new line"}</span>
               </div>
               {notice && (

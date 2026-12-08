@@ -19,7 +19,7 @@ export default function ServicesPage() {
         eyebrow="Services"
         title="From one task to"
         dim="your whole operation."
-        lede="We build three kinds of things, and most businesses start with the first and grow into the third. Every one is built on your own accounts, around how your business already works."
+        lede="We build three kinds of things, and many businesses start with the first and add more over time. Every one is built on your own accounts, around how your business already works."
         trail={[{ name: "Services", path: "/services" }]}
       >
         <div className="ctas" data-r>
@@ -53,7 +53,7 @@ export default function ServicesPage() {
             <p>You do not need to pick one before we meet. On the first day on site we work out which jobs are eating the most hours, and start there.</p>
           </div>
           <div className="panel" data-r>
-            <span className="tag-example">Real build · concreting</span>
+            <span className="tag-real">Real build · concreting</span>
             <h3>Sometimes it is a whole app</h3>
             <ul>
               <li>Jobs, pours and crews planned in one place</li>

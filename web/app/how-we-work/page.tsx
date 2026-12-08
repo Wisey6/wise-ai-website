@@ -136,7 +136,7 @@ export default function HowWeWorkPage() {
 
       <Section tight eyebrow="Not a typical agency" title="Engineers in your business." dim="Not consultants.">
         <Compare
-          them="Typical AI agency"
+          them="The usual approach"
           rows={[
             ["What you get", "A strategy deck", "A working system"],
             ["Where the work happens", "Video calls", "In your business"],

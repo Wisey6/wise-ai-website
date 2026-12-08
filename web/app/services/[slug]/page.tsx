@@ -102,7 +102,7 @@ export default async function ServicePage({ params }: Props) {
         <div className="split">
           <div data-r>
             <div className="co-text">
-              <p>We are not selling software. We build the system around your business, and everything we build belongs to you from day one.</p>
+              <p>We are not selling software. We build the system around your business, on your own accounts, and what we write for your business is yours, as set out in our written agreement.</p>
             </div>
             <ul className="co-list">
               {s.keeps.map((k) => (
@@ -114,7 +114,7 @@ export default async function ServicePage({ params }: Props) {
             <h3>After launch</h3>
             <ul>
               <li>We stay on call and fix what breaks</li>
-              <li>We keep building the next piece, at your pace</li>
+              <li>We keep building the next piece each month, at your pace</li>
               <li>You talk to the people who built it, not a ticket queue</li>
             </ul>
             <p className="note">If we ever stopped working together, the system keeps running on your accounts and another developer can take it over.</p>

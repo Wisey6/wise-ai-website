@@ -35,7 +35,7 @@ export default function TermsPage() {
 
         <h2>Examples and the live demo</h2>
         <p>
-          The worked examples and the live demo are a starting point, not a formal assessment. Examples marked as such use invented businesses and data. The live demo is a sample AI assistant for an invented business: its replies are generated automatically, may be inaccurate, and are not commitments by Wise AI or any real business. Nothing it says makes a real booking. Please do not enter personal information into it. Everything on this site is general in nature, cannot account for everything happening in your business, and is not professional, financial or legal advice. Nothing on this site is an offer, or a guarantee of any particular result.
+          The worked examples and the live demo are a starting point, not a formal assessment. Examples marked as such use invented businesses and data. The live demo is a sample AI assistant for an invented business: its replies are generated automatically, may be inaccurate, and are not commitments by Wise AI or any real business. Nothing it says makes a real booking. Please use a made-up name and phone number and do not enter real personal details into it. Everything on this site is general in nature, cannot account for everything happening in your business, and is not professional, financial or legal advice. Nothing on this site is an offer, or a guarantee of any particular result.
         </p>
 
         <h2>Client engagements</h2>

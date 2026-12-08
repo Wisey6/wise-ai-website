@@ -60,10 +60,10 @@ export default function AboutPage() {
         <div className="split">
           <div className="co-text" data-r>
             <p>
-              Large technology companies have a way of working called <b>forward deployed</b> engineering: instead of selling a product and leaving, they put engineers inside a customer&apos;s team to build what that customer actually needs.
+              Large technology companies have a way of working called <b>forward deployed</b> engineering: alongside their product, they put engineers inside a customer&apos;s team to build what that customer actually needs.
             </p>
             <p>
-              Most local businesses never get that. They get software that asks them to change how they work, or an agency that sends a strategy deck and an invoice. We bring the forward deployed way of working to a plumber, a clinic, a venue or an accounting practice in South East Queensland.
+              Most local businesses never get that. They get software that asks them to change how they work, or advice with nobody left to build it. We bring the forward deployed way of working to a plumber, a clinic, a venue or an accounting practice in South East Queensland.
             </p>
             <p>
               It suits local businesses because the hours are lost in the details: a booking system that does not talk to the accounts, a roster built by text message, a quote nobody followed up. Those details only show up when you are in the room.

@@ -38,7 +38,7 @@ const security = [
   { title: "Least privilege", text: "Every person, agent and integration gets only the access it needs. Row-level security enforces it in the database, not just the app." },
   { title: "Secrets never in code", text: "Keys and passwords live in the platform's secret store, never in the repository or in a chat message." },
   { title: "Audit logs", text: "What changed, who or what changed it, and when. Agent actions are logged with what they did and the data they used." },
-  { title: "Undo", text: "Changes an agent makes can be reviewed and reversed. Risky actions are drafts until a person approves them." },
+  { title: "Undo", text: "Every change an agent makes is logged and record changes can be rolled back. Anything that sends or spends is a draft until a person approves it." },
   { title: "Human sign-off", text: "Anything that sends a message that matters, moves money or changes a record people rely on goes past a person first." },
 ];
 
@@ -87,7 +87,7 @@ export default function StackPage() {
               <li>Each tool checks permissions in the database</li>
               <li>Drafts anything that sends or spends</li>
               <li>A person approves, then it runs</li>
-              <li>Every step logged, and reversible</li>
+              <li>Every step logged, record changes can be rolled back</li>
             </ul>
             <p className="note">The rules for what an agent may do alone, and what waits for a person, are agreed with the owner for each business.</p>
           </div>
@@ -127,7 +127,7 @@ export default function StackPage() {
         <Faq items={faqs} />
         <div className="ctas co-center" data-r>
           <Link className="btn btn-ghost" href="/services/business-operating-system">Business operating system</Link>
-          <Link className="btn btn-ghost" href="/work/sitewise">The SiteWise example</Link>
+          <Link className="btn btn-ghost" href="/work/sitewise">SiteWise: built for one business, not for sale</Link>
         </div>
       </Section>
 

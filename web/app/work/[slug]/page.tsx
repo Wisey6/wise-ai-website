@@ -139,7 +139,7 @@ export default async function CaseStudyPage({ params }: Props) {
         </div>
       </Section>
 
-      <Section eyebrow={c.notProduct ? "Features" : "Modules"} title={c.modulesTitle} dim={c.modulesDim}>
+      <Section eyebrow={c.notProduct ? "What it covers" : "Modules"} title={c.modulesTitle} dim={c.modulesDim}>
         <div className="wk-mods">
           {c.modules.map((m) => (
             <div className="wk-mod" key={m.name} data-r>
@@ -168,7 +168,7 @@ export default async function CaseStudyPage({ params }: Props) {
                 site, learning how your work runs.
               </p>
             ) : (
-              <p className="note">Everything we build is live on the client&apos;s own accounts, and we stay accountable for it after launch.</p>
+              <p className="note">Each build is live on the client&apos;s own accounts.</p>
             )}
           </div>
           <div data-r>
