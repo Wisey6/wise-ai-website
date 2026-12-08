@@ -29,13 +29,13 @@ export function HeroVideo({ video }: { video?: { wide: string; tall: string; pos
 
   return (
     <figure className="hm-media">
-      <video ref={ref} autoPlay muted loop playsInline preload="metadata" poster={video.poster} aria-label="A 15 second silent film: hours are leaking out of your week; we find it, build it and keep it running">
+      <video ref={ref} autoPlay muted loop playsInline preload="metadata" poster={video.poster} aria-label="A 21 second silent film: no two businesses are the same, so we build yours to fit, then we keep it running">
         <source src={video.tall} media="(max-width: 700px)" type="video/mp4" />
         <source src={video.wide} type="video/mp4" />
         {video.captions && <track kind="captions" src={video.captions} srcLang="en" label="English" default />}
       </video>
       <small className="hm-credit">
-        River photo: Nickwallen,{" "}
+        Skyline based on a photo by Nickwallen,{" "}
         <a href="https://commons.wikimedia.org/wiki/File:Brisbane_City_Skyline.jpg" rel="noopener">Wikimedia Commons</a>,{" "}
         <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener">CC BY-SA 4.0</a>, edited.
       </small>
