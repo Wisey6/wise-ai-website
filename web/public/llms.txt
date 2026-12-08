@@ -1,0 +1,24 @@
+# Wise AI
+
+> Wise AI is a small Brisbane business that works inside local businesses across South East Queensland, learns how the work really gets done, and builds what fits it across two avenues: growth (content and ad campaigns built from the real business) and operations (automations, AI agents and custom systems). Systems are built on the client's own accounts, and Wise AI stays on call after launch.
+
+Key facts:
+- Based in Brisbane, Queensland, Australia. Travels to clients across South East Queensland (Brisbane, Gold Coast, Sunshine Coast, Ipswich, Logan, Moreton Bay).
+- Wise AI does not sell a software product. The service is the engagement: time on site, a map of the jobs eating the most hours, a first working system, then ongoing support.
+- Custom apps such as SiteWise (project and crew management built for one concreting business) are examples of the work. They are built for one business and are not sold off the shelf.
+- Industries: trades, venues and hospitality, clinics and allied health, professional services.
+- Built on Supabase, Postgres, Vercel and AI agents, with a person signing off anything that sends or spends.
+- Prices are not published. Scope and cost are agreed before work starts. The first 15 minute call is free.
+- Contact: tyler@wise-ai.au. ABN 74 653 249 265.
+
+## Main pages
+- [How we work](https://wise-ai.au/how-we-work): the method, from day one on site to running the system
+- [Services](https://wise-ai.au/services): content and campaigns, automations, AI agents, business operating system
+- [Industries](https://wise-ai.au/industries): what we build for each kind of business
+- [Examples](https://wise-ai.au/examples): step-by-step walk-throughs of how a system can work (illustrative, not client results)
+- [Work](https://wise-ai.au/work): anonymous case studies
+- [Live demo](https://wise-ai.au/demo): chat to a sample AI assistant
+- [Stack](https://wise-ai.au/stack): what we build on and how we handle security and ownership
+- [FAQ](https://wise-ai.au/faq): common questions
+- [Articles](https://wise-ai.au/articles): plain answers to questions owners ask
+- [Book a 15 minute call](https://wise-ai.au/book)

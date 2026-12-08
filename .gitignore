@@ -16,3 +16,7 @@ resp-*.png
 
 # build output of supabase/scripts/build-agent.mjs
 supabase/dist/
+
+# The new site (Next.js) keeps its package files
+!web/package.json
+!web/package-lock.json
