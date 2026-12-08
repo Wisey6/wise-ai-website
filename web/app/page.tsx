@@ -16,18 +16,11 @@ export const metadata = {
   title: { absolute: TITLE },
 };
 
-// Real builds only. Client details are hidden in every screenshot.
-const WORK = [
-  { slug: "venue-operating-system", src: "/work/venue-os.jpg", name: "A venue on one screen", line: "Bookings, takings and rosters in one place the owners can ask.", wide: true },
-  { slug: "sticker-studio", src: "/work/sticker-customizer.png", name: "A shop that quotes itself", line: "Customers design, price and pay without a phone call." },
-  { slug: "practice-website", src: "/work/practice-site.jpg", name: "A site the practice owns", line: "No more monthly website-builder fees." },
-];
-
-const WINS = [
-  "Calls answered and jobs booked while you work.",
-  "Quotes and invoices out the same day.",
-  "One screen that shows how the business is going.",
-  "Marketing that sounds like you, not like everyone else.",
+// What we do, shown with real things only. Client details are hidden in every screenshot.
+const DO = [
+  { href: "/work/venue-operating-system", src: "/work/venue-os.jpg", name: "Custom apps and systems", line: "Your whole business on one screen. This one runs a family entertainment venue.", tag: "Real build", wide: true, top: false },
+  { href: "/demo", src: "/work/assistant-demo.png", name: "AI assistants and automations", line: "Answers enquiries and books the job while you work. Try this one yourself.", tag: "Live demo", wide: false, top: true },
+  { href: "/work/sticker-studio", src: "/work/sticker-customizer.png", name: "Websites and online tools", line: "Sites that quote, book and sell. This one prices custom stickers live.", tag: "Real build", wide: false, top: false },
 ];
 
 export default function Home() {
@@ -45,6 +38,37 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="hm-sec hm-do">
+        <div className="hm-wrap">
+          <header className="hm-head" data-r>
+            <h2>What we do.</h2>
+            <p>Four things, all built around how your business already works.</p>
+          </header>
+          <div className="hm-work">
+            {DO.map((w) => (
+              <Link className={`hm-card${w.wide ? " wide" : ""}`} href={w.href} key={w.name} data-r>
+                <div className={`hm-shot${w.top ? " pad" : ""}`}>
+                  <Image src={w.src} alt={`${w.name}. ${w.tag}.`} fill sizes="(max-width: 900px) 92vw, 60vw" />
+                  <span className="hm-tag">{w.tag}</span>
+                </div>
+                <h3>{w.name}</h3>
+                <p>{w.line}</p>
+              </Link>
+            ))}
+            <Link className="hm-card wide hm-words" href="/services/content-and-campaigns" data-r>
+              <div>
+                <h3>Content, brand and ad campaigns</h3>
+                <p>Marketing made from your real jobs, your people and what you stand for. Nothing generic, nothing that looks machine-made.</p>
+              </div>
+              <span>How it works →</span>
+            </Link>
+          </div>
+          <p className="hm-more" data-r>
+            <Link href="/work">See all the work</Link>
+          </p>
+        </div>
+      </section>
+
       <section className="hm-problem">
         <div className="hm-wrap">
           <ul>
@@ -56,26 +80,10 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="hm-sec">
+      <section className="hm-sec hm-guide">
         <div className="hm-wrap">
-          <header className="hm-head" data-r>
-            <h2>We do not sell you software and leave.</h2>
-            <p>We work alongside you, in your business, and build around how you already work.</p>
-          </header>
-          <div className="hm-work">
-            {WORK.map((w) => (
-              <Link className={`hm-card${w.wide ? " wide" : ""}`} href={`/work/${w.slug}`} key={w.slug} data-r>
-                <div className="hm-shot">
-                  <Image src={w.src} alt={`${w.name}: a real build. Client details are hidden.`} fill sizes="(max-width: 900px) 92vw, 60vw" />
-                </div>
-                <h3>{w.name}</h3>
-                <p>{w.line}</p>
-              </Link>
-            ))}
-          </div>
-          <p className="hm-more" data-r>
-            <Link href="/work">See all the work</Link>
-          </p>
+          <h2 data-r>We do not sell you software and leave.</h2>
+          <p data-r>We work alongside you, in your business, and build around how you already work.</p>
         </div>
       </section>
 
@@ -101,17 +109,6 @@ export default function Home() {
               <p>We keep it working and keep it up to date.</p>
             </li>
           </ol>
-        </div>
-      </section>
-
-      <section className="hm-sec">
-        <div className="hm-wrap hm-wins">
-          <h2 data-r>What you get.</h2>
-          <ul>
-            {WINS.map((w) => (
-              <li key={w} data-r>{w}</li>
-            ))}
-          </ul>
         </div>
       </section>
 
