@@ -29,7 +29,7 @@ export function HeroVideo({ video }: { video?: { wide: string; tall: string; pos
 
   return (
     <figure className="hm-media">
-      <video ref={ref} autoPlay muted loop playsInline preload="metadata" poster={video.poster} aria-label="A 15 second film about how Wise AI works">
+      <video ref={ref} autoPlay muted loop playsInline preload="metadata" poster={video.poster} aria-label="A 15 second silent film: we sit down with you, build what does the work, and you wake up to it done">
         <source src={video.tall} media="(max-width: 700px)" type="video/mp4" />
         <source src={video.wide} type="video/mp4" />
         {video.captions && <track kind="captions" src={video.captions} srcLang="en" label="English" default />}

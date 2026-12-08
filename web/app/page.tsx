@@ -34,7 +34,7 @@ export default function Home() {
             <Link className="hm-btn" href="/book">Book a 15 minute call</Link>
             <p className="hm-small">Free. No pitch. We tell you plainly if we can help.</p>
           </div>
-          <HeroVideo />
+          <HeroVideo video={{ wide: "/video/wise-ai-film-wide.mp4", tall: "/video/wise-ai-film-tall.mp4", poster: "/video/wise-ai-film-poster.jpg" }} />
         </div>
       </section>
 
