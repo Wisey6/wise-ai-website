@@ -46,9 +46,9 @@ export function Footer() {
         </div>
       </div>
       <div className="fbase wrap">
-        <span>&copy; 2026 Wise AI · ABN {SITE.abn}</span>
+        <span>&copy; 2026 {SITE.legalName} · ABN {SITE.abn}</span>
         <span>
-          <Link href="/privacy">Privacy</Link> · <Link href="/terms">Terms</Link>
+          <Link href="/privacy">Privacy</Link> · <Link href="/terms">Terms</Link> · <Link href="/security">Security</Link> · <Link href="/ai-use">AI use</Link>
         </span>
       </div>
     </footer>
