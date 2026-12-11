@@ -14,6 +14,21 @@ Functions base URL: `https://adfgtlhryyyrqbbgbfmx.supabase.co/functions/v1/`
 | `cal-webhook` | Cal.com | Validates `X-Cal-Signature-256`. Booking created / rescheduled / cancelled → `bookings` row, lead matched by phone then email (or created), lead status `booked` (back to `interested` on cancel), event + email. |
 | `lead-intake` | public website form | `{name, email?, phone?, business?, source?, summary?, website?}` (`website` is a honeypot). Creates or updates the lead (`source 'website'`, `status 'interested'` if new), appends the summary to notes, event + email. More than 20 new website leads in an hour → 429. |
 
+## site-ask (public "Ask Wise AI" box on the homepage)
+
+`functions/site-ask/` (deploy with `verify_jwt = false`; rules in `rules.ts`). Called by `ask.js` under the hero.
+`{question ≤400, history? ≤6 pairs, session_id?, website?(honeypot)}` → `{ok, answer, topic, suggestions[3], cta}`.
+Haiku 5.5, effort low, cached system prompt holding the service facts; it answers only about the visitor's business and
+Wise AI (`topic:'off_topic'` + polite decline otherwise) and never quotes prices.
+
+Abuse and cost controls, all checked before the model is called: Origin must be wise-ai.au (or localhost) → 403;
+per visitor 12/hour and 40/day, 600/day site-wide → 429; `settings.site_ask_enabled` → 403;
+monthly cap `settings.site_ask_monthly_cap_usd` (default US$10) → 503. Emails and phone numbers are scrubbed from
+questions before the model or the log sees them; the visitor is a salted IP hash (`SITE_ASK_SALT` secret, falls back
+to the service key), never the address. Every question lands in `site_questions` (operator-read only under RLS).
+If the visitor leaves details in the follow-up card, `ask.js` posts them to `lead-intake` (source `ask`) with the
+questions and the `session_id`, which matches the `site_questions` rows. Tests: `node --test supabase/tests/site-ask.test.mjs`.
+
 ## agent (the four hub assistants)
 
 `functions/agent/` (deployed `verify_jwt = false`; operator JWT checked by `requireOperator`). One
