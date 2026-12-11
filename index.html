@@ -822,6 +822,13 @@ footer b{color:var(--ink);font-weight:600}
 .ask-form>svg{flex:none;color:var(--faint)}
 .ask-form input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:16px;color:var(--ink);outline:none;padding:10px 0}
 .ask-form input::placeholder{color:var(--faint)}
+.ask-field{position:relative;flex:1;min-width:0;display:flex}
+.ask-ph{position:absolute;inset:0;display:flex;align-items:center;pointer-events:none;color:var(--faint);font-size:16px;white-space:nowrap;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);
+  transition:opacity .38s var(--ease),transform .38s var(--ease),filter .38s var(--ease)}
+.ask-ph.out{opacity:0;transform:translateY(-10px);filter:blur(3px)}
+.ask-ph.pre{opacity:0;transform:translateY(10px);filter:blur(3px);transition:none}
+.ask-ph.off{visibility:hidden}
 .ask-form button{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--ink);color:#fff;cursor:pointer;display:grid;place-items:center;
   transition:transform .2s var(--ease),opacity .2s}
 .ask-form button:hover{transform:scale(1.06)}

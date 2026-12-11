@@ -27,23 +27,48 @@
     "How would a quoting tool work for my business?": "You enter the job details (measurements, materials, labour, options) and it produces a consistent, branded quote in minutes, so quotes go out the same day. Quotes that aren't accepted get followed up automatically.",
     "What do your AI agents and automations handle?": "The routine work that eats your week: answering enquiries, taking bookings, sending reminders, following up leads, chasing invoices and moving data between your tools. They run 24/7 on your own accounts and pull you in when something needs a human."
   };
-  var PLACEHOLDERS = [
-    "I run a plumbing business. Where would AI help?",
-    "How could I quote jobs faster?",
-    "What does future-proofing mean for a clinic?",
-    "Is connecting my systems safe?",
-    "Can AI make my social media posts?",
-    "We re-type data between three apps. Fixable?"
+  // One prompt per kind of business: [desktop, phone]. The phone version has to fit about 24 characters.
+  var PROMPTS = [
+    ["I run a plumbing business. Where would AI help?", "AI for a plumber?"],
+    ["Can my café stop re-typing orders into Xero?", "Café orders into Xero?"],
+    ["How could my clinic cut no-shows?", "Fewer clinic no-shows?"],
+    ["I'm an electrician. Can quotes go out same day?", "Same-day sparky quotes?"],
+    ["Could AI fill my salon's quiet days?", "Fill my salon's diary?"],
+    ["We're a builder. Can it chase unpaid invoices?", "Chase unpaid invoices?"],
+    ["Can AI answer my online store's questions?", "AI for my online store?"],
+    ["I run a gym. Can it handle sign-ups and renewals?", "Gym sign-ups, automated?"],
+    ["Our accounting firm drowns in client emails.", "Tame client emails?"],
+    ["Can a real estate office automate follow-ups?", "Real estate follow-ups?"],
+    ["I manage a venue. Can it take group bookings?", "Venue group bookings?"],
+    ["Is my customer data safe if systems connect?", "Is my data kept safe?"],
+    ["Can AI make social posts for my landscaping work?", "AI social posts?"],
+    ["What does future-proofing mean for a small team?", "What's future-proofing?"]
   ];
+  var narrow = window.matchMedia("(max-width: 600px)");
+  var PLACEHOLDERS = { length: PROMPTS.length };
+  PROMPTS.forEach(function (p, i) { Object.defineProperty(PLACEHOLDERS, i, { get: function () { return p[narrow.matches ? 1 : 0]; } }); });
 
-  // rotating placeholder, paused while the visitor is typing
+  // Rotating prompt: an overlay that slides up and fades between prompts (the native placeholder
+  // stays as the no-JS fallback). Hidden once the visitor types; pauses while the field has focus.
+  var field = document.createElement("span"), ph = document.createElement("span");
+  field.className = "ask-field"; ph.className = "ask-ph"; ph.setAttribute("aria-hidden", "true");
+  input.parentNode.insertBefore(field, input); field.appendChild(input); field.appendChild(ph);
+  ph.textContent = PLACEHOLDERS[0]; input.placeholder = "";
+  function syncPh() { ph.classList.toggle("off", !!input.value); }
+  input.addEventListener("input", syncPh);
   if (!reduce) {
     var pi = 0;
     setInterval(function () {
-      if (document.activeElement === input || input.value) return;
-      pi = (pi + 1) % PLACEHOLDERS.length;
-      input.placeholder = PLACEHOLDERS[pi];
-    }, 3200);
+      if (document.hidden || document.activeElement === input || input.value) return;
+      ph.classList.add("out");
+      setTimeout(function () {
+        pi = (pi + 1) % PLACEHOLDERS.length;
+        ph.textContent = PLACEHOLDERS[pi];
+        ph.classList.remove("out"); ph.classList.add("pre");
+        void ph.offsetWidth;            // restart the transition from below
+        ph.classList.remove("pre");
+      }, 380);
+    }, 3400);
   }
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -145,7 +170,7 @@
     var a = el("div", "msg a"), dots = el("span", "dots");
     dots.innerHTML = "<i></i><i></i><i></i>"; dots.setAttribute("aria-label", "Thinking");
     a.appendChild(dots); log.appendChild(a); scroll();
-    input.value = ""; setBusy(true);
+    input.value = ""; syncPh(); setBusy(true);
 
     var ctl = window.AbortController ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 35000);
