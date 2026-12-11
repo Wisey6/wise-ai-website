@@ -17,17 +17,30 @@ Functions base URL: `https://adfgtlhryyyrqbbgbfmx.supabase.co/functions/v1/`
 ## site-ask (public "Ask Wise AI" box on the homepage)
 
 `functions/site-ask/` (deploy with `verify_jwt = false`; rules in `rules.ts`). Called by `ask.js` under the hero.
-`{question ≤400, history? ≤6 pairs, session_id?, website?(honeypot)}` → `{ok, answer, topic, suggestions[3], cta}`.
-Haiku 5.5, effort low, cached system prompt holding the service facts; it answers only about the visitor's business and
-Wise AI (`topic:'off_topic'` + polite decline otherwise) and never quotes prices.
+`{question ≤400, session_id?, website?(honeypot)}` (body ≤4 KB) → `{ok, answer, topic, suggestions[2], cta}`.
+Haiku 5.5, effort low, cached system prompt holding the service facts; answers are capped at about 60 words, only
+about the visitor's business and Wise AI, and never quote prices.
 
-Abuse and cost controls, all checked before the model is called: Origin must be wise-ai.au (or localhost) → 403;
-per visitor 12/hour and 40/day, 600/day site-wide → 429; `settings.site_ask_enabled` → 403;
-monthly cap `settings.site_ask_monthly_cap_usd` (default US$10) → 503. Emails and phone numbers are scrubbed from
-questions before the model or the log sees them; the visitor is a salted IP hash (`SITE_ASK_SALT` secret, falls back
-to the service key), never the address. Every question lands in `site_questions` (operator-read only under RLS).
-If the visitor leaves details in the follow-up card, `ask.js` posts them to `lead-intake` (source `ask`) with the
-questions and the `session_id`, which matches the `site_questions` rows. Tests: `node --test supabase/tests/site-ask.test.mjs`.
+Checked before the model is called, in this order:
+- Origin must be wise-ai.au (or localhost) → 403. A script can fake this header, so the limits below are the real guard.
+- Per visitor 4/minute, 12/hour, 40/day; 600/day site-wide; 3 off-topic or tampering questions in an hour → 429.
+- `settings.site_ask_enabled` → 403; monthly cap `settings.site_ask_monthly_cap_usd` (default US$10) → 503.
+- `screen()`: tampering ("ignore previous instructions", prompt or key requests, role-play, markup) and clearly
+  off-topic questions get the fixed `OFF_TOPIC_ANSWER` with **no model call**, and count as a strike.
+
+After the model: `topic:'off_topic'` replies are replaced with the same fixed answer, and any answer containing a
+dollar amount, percentage or week/month timeframe is replaced with `UNSURE_ANSWER` (it has no basis for those).
+Earlier turns come from our own `site_questions` rows for that session and visitor, never from the request, so a
+caller cannot forge what the assistant said.
+
+Emails and phone numbers are scrubbed from questions before the model or the log sees them; the visitor is a salted
+IP hash (`SITE_ASK_SALT` secret, falls back to the service key), never the address. Every question lands in
+`site_questions` (operator-read only under RLS). If the visitor fills in the follow-up card, `ask.js` posts name and
+email or mobile to `lead-intake` (source `ask`) with the questions and the `session_id`, which matches the
+`site_questions` rows.
+
+Tests: `node --test supabase/tests/site-ask.test.mjs` (rules, no network). Live answers:
+`node supabase/scripts/site-ask-eval.mjs` after deploying (9 real questions, prints each answer, costs well under a cent).
 
 ## agent (the four hub assistants)
 

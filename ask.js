@@ -9,8 +9,7 @@
   var input = document.getElementById("ask-q"), send = document.getElementById("ask-send"), log = document.getElementById("ask-log");
   var hp = form.querySelector('input[name="website"]');
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var history = [], busy = false, asked = [], contactShown = false, contactSent = false;
-  try { history = JSON.parse(sessionStorage.getItem("wiseai-ask") || "[]"); if (!Array.isArray(history)) history = []; } catch (e) { history = []; }
+  var busy = false, asked = [], contactShown = false, contactSent = false;
   var session = "";
   try { session = sessionStorage.getItem("wiseai-ask-id") || ""; } catch (e) {}
   if (!/^[a-z0-9-]{8,40}$/.test(session)) {
@@ -20,12 +19,12 @@
 
   // Used when the live assistant can't be reached, so the service tiles always answer.
   var FALLBACK = {
-    "What does future-proofing my business actually mean?": "It means getting your business ready for how fast AI is changing work, without betting everything on one tool.\n- Get your data in order and connected, because AI is only as useful as what it can see\n- Automate the repetitive work so your team spends time on customers\n- Build on your own accounts, so you can swap in better tools as they arrive\n- Keep people in control, and keep it secure",
-    "How do you help small businesses with cyber security?": "Security is built into everything we connect, not bolted on later.\n- Multi-factor authentication and sensible access on your key accounts\n- A review of which apps and staff can see what\n- Safe handling of customer data, plus backups\n- Every automation gets only the access it needs\nFor formal certification we help you prepare and can point you to specialists.",
-    "What can AI media generation do for my marketing?": "It lets you produce marketing content much faster in your own brand style: social posts, product and promo images, short videos, ad variations, website copy and email campaigns. You approve everything before it goes out.",
-    "What does automated data collation look like?": "Your sales, bookings, accounts, rosters and spreadsheets get pulled into one place automatically. Nobody re-types numbers, the figures match, and the reports you check every week build themselves.",
-    "How would a quoting tool work for my business?": "You enter the job details (measurements, materials, labour, options) and it produces a consistent, branded quote in minutes, so quotes go out the same day. Quotes that aren't accepted get followed up automatically.",
-    "What do your AI agents and automations handle?": "The routine work that eats your week: answering enquiries, taking bookings, sending reminders, following up leads, chasing invoices and moving data between your tools. They run 24/7 on your own accounts and pull you in when something needs a human."
+    "What does future-proofing my business actually mean?": "Getting your business ready for how fast AI is changing work.\n- Your data in order and connected\n- Repetitive work automated\n- Built on your own accounts, so you can swap tools later",
+    "How do you help small businesses with cyber security?": "Security is built into everything we connect.\n- Multi-factor sign-in and sensible access on key accounts\n- Customer data handled safely, with backups\n- Each automation gets only the access it needs",
+    "What can AI media generation do for my marketing?": "It produces social posts, images, short videos and ad copy in your brand style, fast. You approve everything before it goes out.",
+    "What does automated data collation look like?": "Your sales, bookings, accounts and rosters are pulled into one place automatically. Nobody re-types numbers, and the figures match.",
+    "How would a quoting tool work for my business?": "You enter the job details and it produces a consistent, branded quote in minutes. Quotes that aren't accepted get followed up automatically.",
+    "What do your AI agents and automations handle?": "The routine work that eats your week: enquiries, bookings, reminders, follow-ups and invoice chasing. They run 24/7 on your own accounts and pull you in when a person is needed."
   };
   // One prompt per kind of business: [desktop, phone]. The phone version has to fit about 24 characters.
   var PROMPTS = [
@@ -101,11 +100,11 @@
     })();
   }
 
-  // follow-up chips and CTA buttons are replaced each turn; an unsent contact card moves to the bottom with the next answer
+  // follow-up chips and CTA buttons are replaced each turn; the contact card stays pinned above the search bar
   function clearExtras() {
     [].slice.call(log.querySelectorAll(".follow,.ask-cta")).forEach(function (n) { n.remove(); });
-    var c = log.querySelector(".ask-contact:not(.done)");
-    if (c && !c.contains(document.activeElement)) { c.remove(); contactShown = false; }
+    var done = form.parentNode.querySelector(".ask-contact.done");
+    if (done) done.remove();
   }
   function followUps(list) {
     if (!list || !list.length) return;
@@ -121,42 +120,40 @@
     if (kind === "book") { w.appendChild(a1); w.appendChild(a2); } else { w.appendChild(a2); w.appendChild(a1); }
     log.appendChild(w);
   }
-  // "Want Tyler to follow up?" card: posts to lead-intake with the questions asked, so the lead lands in the hub.
+  // Follow-up card: two fields, posts to lead-intake with the questions asked, so the lead lands in the hub.
   function contactCard() {
     if (contactShown || contactSent) return;
     contactShown = true;
     var c = el("form", "ask-contact");
     c.setAttribute("novalidate", "");
-    c.appendChild(el("b", null, "Want Tyler to work out what this looks like for you?"));
-    c.appendChild(el("span", null, "Leave your details and he'll get in touch to talk it through. No obligation."));
+    c.appendChild(el("b", null, "Want this mapped out for your business?"));
+    c.appendChild(el("span", null, "Tyler will get in touch with a plan. Free, no obligation."));
     var row = el("div", "row");
-    function field(name, ph, type, auto) { var i = el("input"); i.name = name; i.placeholder = ph; i.type = type || "text"; i.autocomplete = auto || "off"; i.maxLength = 160; i.setAttribute("aria-label", ph); row.appendChild(i); return i; }
-    var fn = field("name", "Your name", "text", "name"), fb = field("business", "Business name", "text", "organization");
-    var fe = field("email", "Email", "email", "email"), fp = field("phone", "Phone (optional)", "tel", "tel");
+    function field(name, ph, auto) { var i = el("input"); i.name = name; i.placeholder = ph; i.type = "text"; i.autocomplete = auto; i.maxLength = 160; i.setAttribute("aria-label", ph); row.appendChild(i); return i; }
+    var fn = field("name", "Your name", "name"), fc = field("contact", "Email or mobile", "email");
+    fc.inputMode = "email";
+    var btn = el("button", null, "Get my plan"); btn.type = "submit"; row.appendChild(btn);
     c.appendChild(row);
     var trap = el("input", "hp"); trap.name = "website"; trap.tabIndex = -1; trap.setAttribute("aria-hidden", "true"); c.appendChild(trap);
-    var foot = el("div", "foot"), btn = el("button", null, "Have Tyler reach out"), msg = el("small");
-    btn.type = "submit"; foot.appendChild(btn); foot.appendChild(msg); c.appendChild(foot);
-    var consent = el("small", "fine", "By sending, you agree Tyler can contact you about this. ");
-    var pl = el("a", null, "Privacy"); pl.href = "privacy.html#ask"; consent.appendChild(pl); c.appendChild(consent);
+    var msg = el("small", "warn"); msg.setAttribute("role", "status"); c.appendChild(msg);
     c.addEventListener("submit", function (e) {
       e.preventDefault();
-      var name = fn.value.trim(), email = fe.value.trim(), phone = fp.value.trim();
+      var name = fn.value.trim(), contact = fc.value.trim(), isEmail = contact.indexOf("@") > -1;
       if (!name) { msg.textContent = "Please add your name."; fn.focus(); return; }
-      if (!email && !phone) { msg.textContent = "Add an email or phone so Tyler can reach you."; fe.focus(); return; }
-      btn.disabled = true; msg.textContent = "Sending…";
+      if (!contact) { msg.textContent = "Add an email or mobile so Tyler can reach you."; fc.focus(); return; }
+      btn.disabled = true; msg.textContent = "";
       var summary = "Asked on the homepage assistant (session " + session + "):\n" + asked.slice(-8).map(function (q) { return "- " + q; }).join("\n");
       fetch(LEAD_INTAKE, { method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: name, email: email, phone: phone, business: fb.value.trim(), source: "ask", summary: summary, website: trap.value }) })
+        body: JSON.stringify({ name: name, email: isEmail ? contact : "", phone: isEmail ? "" : contact, source: "ask", summary: summary, website: trap.value }) })
         .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
         .then(function (d) {
           if (d && d.ok) { contactSent = true; c.textContent = ""; c.appendChild(el("b", null, "Thanks, " + name.split(" ")[0] + ". Tyler will be in touch shortly.")); c.classList.add("done"); return; }
           btn.disabled = false;
-          msg.textContent = d && d.error === "invalid_email" ? "That email doesn't look right." : d && d.error === "invalid_phone" ? "That phone number doesn't look right." : "Couldn't send. Please try again, or email tyler@wise-ai.au.";
+          msg.textContent = d && d.error === "invalid_email" ? "That email doesn't look right." : d && d.error === "invalid_phone" ? "That mobile number doesn't look right." : "Couldn't send. Please try again, or email tyler@wise-ai.au.";
         })
         .catch(function () { btn.disabled = false; msg.textContent = "Couldn't send. Please try again, or email tyler@wise-ai.au."; });
     });
-    log.appendChild(c);
+    form.parentNode.insertBefore(c, form);   // pinned above the search bar, outside the scrolling log
   }
 
   function errorMsg(text) {
@@ -182,7 +179,7 @@
     var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 35000);
     fetch(ENDPOINT, {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ question: q, history: history.slice(-12), session_id: session, website: hp ? hp.value : "" }),
+      body: JSON.stringify({ question: q, session_id: session, website: hp ? hp.value : "" }),
       signal: ctl ? ctl.signal : undefined
     }).then(function (r) { return r.json().catch(function () { return { ok: false, error: "bad_response", status: r.status }; }); })
       .then(function (d) { finish(q, a, d); })
@@ -194,9 +191,6 @@
     if (d && d.ok && d.answer) {
       var onTopic = d.topic !== "off_topic";
       if (onTopic) asked.push(q);
-      history.push({ role: "user", content: q }, { role: "assistant", content: d.answer });
-      history = history.slice(-12);
-      try { sessionStorage.setItem("wiseai-ask", JSON.stringify(history)); } catch (e) {}
       typeOut(box, d.answer, function () { followUps(d.suggestions); if (onTopic) { if (!contactShown) contactCard(); else cta(d.cta); } scroll(); settle(); setBusy(false); input.focus({ preventScroll: true }); });
       return;
     }
