@@ -5,7 +5,7 @@ import { CASE_STUDIES } from "@/content/work";
 
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const top = ["/how-we-work", "/services", "/industries", "/locations", "/work", "/examples", "/demo", "/stack", "/articles", "/faq", "/about", "/book"];
+  const top = ["/how-we-work", "/services", "/industries", "/locations", "/work", "/examples", "/demo", "/demo/quote", "/stack", "/articles", "/faq", "/about", "/book"];
   const legal = ["/privacy", "/terms"];
   const entry = (path: string, priority: number, changeFrequency: "weekly" | "monthly" | "yearly" = "monthly") => ({
     url: abs(path),

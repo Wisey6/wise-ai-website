@@ -3,6 +3,7 @@ import { Archivo, Inter } from "next/font/google";
 import { Suspense } from "react";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { AskWise } from "@/components/AskWise";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteChrome } from "@/components/SiteChrome";
@@ -10,6 +11,7 @@ import { businessSchema } from "@/lib/schema";
 import { SITE } from "@/lib/site";
 import "./site.css";
 import "./extra.css";
+import "./demos.css";
 
 const display = Archivo({ subsets: ["latin"], weight: ["500", "600", "700", "900"], variable: "--font-display", display: "swap" });
 const body = Inter({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-body", display: "swap" });
@@ -40,6 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </Suspense>
         <main id="main">{children}</main>
         <Footer />
+        <AskWise />
         <JsonLd data={businessSchema()} />
         <Analytics />
         <SpeedInsights />

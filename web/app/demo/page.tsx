@@ -30,6 +30,18 @@ export default function DemoPage() {
 
       <section className="sec tight">
         <div className="wrap">
+          <div className="qt-promo" data-r>
+            <div>
+              <b>Quote on the spot, too.</b>
+              <p>Try the instant quote tool: a concreting estimate a customer can get from a tradie&apos;s website in thirty seconds.</p>
+            </div>
+            <Link className="btn btn-primary" href="/demo/quote">Try the quote tool</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="sec tight">
+        <div className="wrap">
           <div className="dm-after" data-r>
             <span className="tag-example">Example</span>
             <p>
