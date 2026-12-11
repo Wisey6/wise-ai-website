@@ -15,7 +15,7 @@ export default function TermsPage() {
   return (
     <>
       <PageHead eyebrow="Terms" title="Terms of use" trail={[{ name: "Terms", path: "/terms" }]}>
-        <p className="meta-line">Last updated 4 December 2026</p>
+        <p className="meta-line">Last updated 12 December 2026</p>
       </PageHead>
 
       <article className="prose co-legal">
@@ -25,7 +25,7 @@ export default function TermsPage() {
 
         <h2>Who you are dealing with</h2>
         <p>
-          This website is operated by Tyler Wise trading as Wise AI ({SITE.legalName}, ABN {SITE.abn}) of Brisbane, Queensland, Australia.
+          This website is operated by Tyler James Wise trading as {SITE.legalName} (ABN {SITE.abn}) of Brisbane, Queensland, Australia.
         </p>
 
         <h2>Using this site</h2>
@@ -41,6 +41,11 @@ export default function TermsPage() {
         <h2>Client engagements</h2>
         <p>
           Any actual work we do for you is governed by a separate written proposal or agreement covering scope, price, timing and responsibilities. If anything on this website conflicts with that agreement, the agreement takes precedence.
+        </p>
+
+        <h2>AI-built tools</h2>
+        <p>
+          Some of the tools we build use AI models supplied by third parties. AI output can be wrong or incomplete, so our tools are built to support your staff, not to replace their judgement, and a person should check AI output before relying on it for anything important. Each client agreement sets out who reviews what, who owns the outputs, and how third-party AI providers are used. See our <Link href="/ai-use">AI use statement</Link> and <Link href="/security">security policy</Link>.
         </p>
 
         <h2>Intellectual property</h2>
@@ -64,7 +69,7 @@ export default function TermsPage() {
 
         <h2>Contact</h2>
         <p>
-          Questions about these terms: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. See also our <Link href="/privacy">privacy policy</Link>.
+          Questions about these terms: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. See also our <Link href="/privacy">privacy policy</Link>, <Link href="/security">security policy</Link> and <Link href="/ai-use">AI use statement</Link>.
         </p>
       </article>
 
