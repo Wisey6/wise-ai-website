@@ -18,7 +18,7 @@ export type AskAnswer = {
 };
 
 export const ASK_GREETING =
-  "Hi, I'm the Wise AI assistant. Ask me what we build, how it works, or what it would look like in your business.";
+  "Hi. I'm a working example of the assistant we build for businesses. Yours would carry your brand, know your business and live on your website or in your dashboard. Ask me anything about what Wise AI does.";
 
 /** First chips the visitor sees. */
 export const ASK_STARTERS = ["what", "sitewise", "chatbot", "cost"];
@@ -61,7 +61,7 @@ export const ASK_ANSWERS: AskAnswer[] = [
     id: "chatbot",
     q: "Can you build a chatbot like this one?",
     keys: ["chatbot", "chat bot", "faq bot", "assistant", "this chat", "like this", "website chat", "answer questions", "enquiries", "ai agent", "agent"],
-    a: "Yes, you're using one. We build FAQ assistants and AI agents trained on your real information and rules, styled to your brand. They answer only what they're set up to answer and hand anything else to a person. Hooked into your tools, they can take bookings and enquiries too, not just chat.",
+    a: "Yes, you're using one. We build FAQ assistants and AI agents trained on your real information and rules, styled to your brand and living on your own website or dashboard. Your customers see your business, not ours. They answer only what they're set up to answer and hand anything else to a person. Hooked into your tools, they can take bookings and enquiries too, not just chat.",
     links: [{ href: "/demo", label: "Try the booking assistant demo" }],
     next: ["mistakes", "quote", "start"],
   },

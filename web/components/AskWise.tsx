@@ -111,15 +111,15 @@ export function AskWise() {
     <div className={`aw${open ? " open" : ""}`} onKeyDown={(e) => e.key === "Escape" && open && close()}>
       <button ref={launchRef} type="button" className="aw-launch" aria-expanded={open} aria-controls="aw-panel" onClick={() => setOpen(true)}>
         <Orb pulse />
-        Ask Wise AI
+        Ask us anything
       </button>
 
-      <section id="aw-panel" className="aw-panel" role="dialog" aria-modal="false" aria-label="Ask Wise AI" aria-hidden={!open}>
+      <section id="aw-panel" className="aw-panel" role="dialog" aria-modal="false" aria-label="Wise AI demo assistant" aria-hidden={!open}>
         <header className="aw-head">
           <Orb />
           <div className="aw-title">
-            <b>Ask Wise AI</b>
-            <span>Answers in seconds</span>
+            <b>Wise AI</b>
+            <span>Demo of an assistant we build</span>
           </div>
           <button type="button" className="aw-x" aria-label="Close chat" onClick={close}>
             <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
