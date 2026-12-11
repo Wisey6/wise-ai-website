@@ -72,7 +72,13 @@
   }
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-  function scroll() { log.scrollTop = log.scrollHeight; }
+  var askBox = document.querySelector(".ask-box");
+  // once an answer has finished, rest on the visitor's question so the answer reads from its start
+  function settle() {
+    var us = log.querySelectorAll(".msg.u"), last = us[us.length - 1];
+    if (last) log.scrollTop = Math.max(0, last.offsetTop - log.offsetTop - 4);
+  }
+  function scroll() { if (askBox) askBox.classList.toggle("chat", log.childElementCount > 0); log.scrollTop = log.scrollHeight; }
 
   // Plain text with "- " bullet lines, built with DOM nodes only.
   function render(box, text) {
@@ -191,12 +197,12 @@
       history.push({ role: "user", content: q }, { role: "assistant", content: d.answer });
       history = history.slice(-12);
       try { sessionStorage.setItem("wiseai-ask", JSON.stringify(history)); } catch (e) {}
-      typeOut(box, d.answer, function () { followUps(d.suggestions); if (onTopic) { if (!contactShown) contactCard(); else cta(d.cta); } scroll(); setBusy(false); input.focus({ preventScroll: true }); });
+      typeOut(box, d.answer, function () { followUps(d.suggestions); if (onTopic) { if (!contactShown) contactCard(); else cta(d.cta); } scroll(); settle(); setBusy(false); input.focus({ preventScroll: true }); });
       return;
     }
     if (FALLBACK[q]) {
       asked.push(q);
-      typeOut(box, FALLBACK[q], function () { contactShown ? cta("audit") : contactCard(); scroll(); setBusy(false); });
+      typeOut(box, FALLBACK[q], function () { contactShown ? cta("audit") : contactCard(); scroll(); settle(); setBusy(false); });
       return;
     }
     box.remove();
