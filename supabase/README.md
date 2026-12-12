@@ -14,6 +14,39 @@ Functions base URL: `https://adfgtlhryyyrqbbgbfmx.supabase.co/functions/v1/`
 | `cal-webhook` | Cal.com | Validates `X-Cal-Signature-256`. Booking created / rescheduled / cancelled → `bookings` row, lead matched by phone then email (or created), lead status `booked` (back to `interested` on cancel), event + email. |
 | `lead-intake` | public website form | `{name, email?, phone?, business?, source?, summary?, website?}` (`website` is a honeypot). Creates or updates the lead (`source 'website'`, `status 'interested'` if new), appends the summary to notes, event + email. More than 20 new website leads in an hour → 429. |
 
+## site-ask (public "Ask Wise AI" box on the homepage)
+
+`functions/site-ask/` (deploy with `verify_jwt = false`; rules in `rules.ts`). Called by `ask.js` under the hero.
+`{question ≤400, session_id?, website?(honeypot)}` (body ≤4 KB) → `{ok, answer, topic, suggestions[2], cta}`.
+Haiku 5.5, effort low, cached system prompt holding the service facts; answers are capped at about 60 words, only
+about the visitor's business and Wise AI, and never quote prices.
+
+Checked before the model is called, in this order:
+- Origin must be wise-ai.au (or localhost) → 403. A script can fake this header, so the limits below are the real guard.
+- Per visitor 4/minute, 12/hour, 40/day; 600/day site-wide; 3 off-topic or tampering questions in an hour → 429.
+- `settings.site_ask_enabled` → 403; monthly cap `settings.site_ask_monthly_cap_usd` (default US$10) → 503.
+- `screen()`: tampering ("ignore previous instructions", prompt or key requests, role-play, markup) and clearly
+  off-topic questions get the fixed `OFF_TOPIC_ANSWER` with **no model call**, and count as a strike.
+
+After the model: `topic:'off_topic'` replies are replaced with the same fixed answer, and any answer containing a
+dollar amount, percentage or week/month timeframe is replaced with `UNSURE_ANSWER` (it has no basis for those).
+Earlier turns come from our own `site_questions` rows for that session and visitor, never from the request, so a
+caller cannot forge what the assistant said.
+
+Emails and phone numbers are scrubbed from questions before the model or the log sees them; the visitor is a salted
+IP hash (`SITE_ASK_SALT` secret, falls back to the service key), never the address. Every question lands in
+`site_questions` (operator-read only under RLS). If the visitor fills in the follow-up card, `ask.js` posts name and
+email or mobile to `lead-intake` (source `ask`) with the questions and the `session_id`, which matches the
+`site_questions` rows.
+
+Tests: `node --test supabase/tests/site-ask.test.mjs` (rules, no network). Live answers:
+`node supabase/scripts/site-ask-eval.mjs` after deploying (9 real questions, prints each answer, costs well under a cent).
+
+**Tailored picks (stage two).** When a visitor describes their business, the reply also carries `picks`: 2 to 4 ids from the
+fixed `MENU` in `site-ask/rules.ts`, each with a one-line reason. The model only chooses ids; card names and pictures live in
+`ask.js`, so it cannot invent a service. `cleanPicks` drops unknown ids, duplicates and any reason carrying a figure. Picked ids
+are logged in `site_questions.picks` (migration `0020_site_ask_picks.sql`) and the names are added to the lead summary.
+
 ## agent (the four hub assistants)
 
 `functions/agent/` (deployed `verify_jwt = false`; operator JWT checked by `requireOperator`). One
