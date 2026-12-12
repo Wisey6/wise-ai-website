@@ -819,6 +819,15 @@ footer b{color:var(--ink);font-weight:600}
 .dots i{width:6px;height:6px;border-radius:50%;background:var(--faint);animation:bob 1.2s infinite}
 .dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
 @keyframes bob{0%,80%,100%{transform:translateY(0);opacity:.35}40%{transform:translateY(-4px);opacity:1}}
+.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(156px,1fr));gap:10px;padding-left:38px;animation:pop .5s var(--ease)}
+.pick{font:inherit;text-align:left;display:flex;flex-direction:column;gap:4px;padding:8px 8px 12px;border-radius:16px;border:1px solid var(--line);background:var(--paper);color:var(--ink2);cursor:pointer;min-width:0;
+  transition:border-color .2s,transform .2s,box-shadow .2s}
+.pick:hover{border-color:var(--ink);transform:translateY(-1px);box-shadow:var(--shadow)}
+.pick:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.pick .pic{display:block;aspect-ratio:5/3;border-radius:10px;overflow:hidden;background:var(--mist);margin-bottom:4px}
+.pick .pic img,.pick .pic svg{display:block;width:100%;height:100%;object-fit:cover}
+.pick b{font-family:'Archivo';font-size:14.5px;font-weight:700;letter-spacing:-.01em;color:var(--ink);line-height:1.25;padding:0 4px}
+.pick .why{font-size:13px;line-height:1.45;color:var(--muted);padding:0 4px}
 .follow,.ask-cta{display:flex;flex-wrap:wrap;gap:8px;padding-left:38px;animation:pop .5s var(--ease)}
 .follow button,.ask-cta a{font:inherit;font-size:13.5px;font-weight:500;line-height:1.3;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink2);cursor:pointer;
   transition:border-color .2s,background .2s,color .2s}
@@ -889,12 +898,14 @@ footer b{color:var(--ink);font-weight:600}
   .ask-contact{margin:0;padding:14px}
   .ask-contact .row{grid-template-columns:1fr}
   .follow,.ask-cta{padding-left:0}
+  .picks{padding-left:0;grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}
   .svc{grid-template-columns:1fr;gap:8px}
   .svc span{white-space:normal}
 }
 @media(prefers-reduced-motion:reduce){
   .ask-box::before,.ask-live i,.dots i{animation:none}
-  .msg,.follow,.ask-cta,.ask-contact{animation:none}
+  .msg,.follow,.ask-cta,.ask-contact,.picks{animation:none}
+  .pick{transition:none}
   .svc button,.ask-form,.ask-in{transition:none}
 }
 </style>

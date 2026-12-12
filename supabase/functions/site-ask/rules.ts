@@ -16,6 +16,11 @@ export const SITE_PER_DAY = 600;
 export const TOPICS = ["overview", "future_proofing", "cyber_security", "media", "automation", "quoting", "data", "agents", "operating_system", "pricing", "other", "off_topic"] as const;
 export type Topic = typeof TOPICS[number];
 export const CTAS = ["audit", "book", "none"] as const;
+// The fixed menu of solutions the assistant may recommend. It picks ids; the website owns each card's name and picture.
+export const MENU = ["quoting", "leads", "booking", "invoicing", "enquiries", "admin", "data", "os", "security", "media", "future"] as const;
+export type MenuId = typeof MENU[number];
+export const MAX_PICKS = 4;
+export const MAX_WHY = 140;
 
 // US dollars per million tokens for Haiku 5.5 (prompts under 100K tokens).
 export function costOf(input: number, cacheRead: number, cacheWrite: number, output: number): number {
@@ -67,6 +72,19 @@ venues and hospitality (group bookings, deposits, reminders), salons (fill the d
 stores (instant answers to product and order questions, review requests), professional services (intake, scheduling,
 status updates). Almost any business with repetitive, predictable work has a place for this.
 
+## Solution menu (for the picks field)
+- quoting: quote builder. Job details in, consistent branded quote out, fast.
+- leads: lead follow-up. Every enquiry answered quickly and chased until it books or says no.
+- booking: bookings and reminders. Customers book online, reminders go out, fewer no-shows.
+- invoicing: invoice chasing. Invoices sent and overdue ones followed up automatically.
+- enquiries: enquiry assistant. Common customer questions answered 24/7, a person pulled in when needed.
+- admin: admin automation. Data entry between tools done automatically, no re-typing.
+- data: data in one place. Sales, bookings, accounts and rosters collated automatically.
+- os: business operating system. The whole business in one live app with an assistant to ask.
+- security: security check-up. Multi-factor sign-in, sensible access, backups, safe customer data.
+- media: marketing content. Social posts, images, short videos and ad copy in the brand's style.
+- future: future-proofing plan. What to put in order and automate first, so the business keeps up.
+
 ## How to answer
 - Plain Australian English, warm and direct, like a capable local tradesperson explaining their work. No hype, no
   exclamation marks, no emoji, no jargon unless the visitor uses it.
@@ -104,6 +122,11 @@ status updates). Almost any business with repetitive, predictable work has a pla
 - topic: the closest topic of the visitor's question.
 - suggestions: exactly 2 short follow-up questions (under 45 characters each) the visitor might ask next, written in
   their voice, specific to what they just asked and their business if known, and always about their business.
+- picks: the tailored part. When the visitor has told you what kind of business they run, or described a specific
+  problem, choose the 2 to 4 solutions from the menu that fit them best, most valuable first. For each give "why": one
+  sentence, under 18 words, on what it would change in THEIR business, using their own details. No numbers. When you
+  give picks, keep the answer to one or two short sentences (under 35 words) with no bullets, because the cards carry
+  the detail. If you do not yet know their business or problem, or the question is off topic, picks is an empty list.
 - cta: "audit" when they are exploring where AI fits, "book" when they are ready to talk, ask about price or timing or
   want something specific built, otherwise "none".`;
 
@@ -114,8 +137,17 @@ export const SCHEMA = {
     topic: { type: "string", enum: [...TOPICS] },
     suggestions: { type: "array", items: { type: "string" } },
     cta: { type: "string", enum: [...CTAS] },
+    picks: {
+      type: "array",
+      items: {
+        type: "object",
+        properties: { id: { type: "string", enum: [...MENU] }, why: { type: "string" } },
+        required: ["id", "why"],
+        additionalProperties: false,
+      },
+    },
   },
-  required: ["answer", "topic", "suggestions", "cta"],
+  required: ["answer", "topic", "suggestions", "cta", "picks"],
   additionalProperties: false,
 } as const;
 
@@ -196,7 +228,23 @@ export function historyFromRows(rows: { question?: unknown; answer?: unknown }[]
   return out;
 }
 
-export type Reply = { answer: string; topic: Topic; suggestions: string[]; cta: typeof CTAS[number] };
+export type Pick = { id: MenuId; why: string };
+export type Reply = { answer: string; topic: Topic; suggestions: string[]; cta: typeof CTAS[number]; picks: Pick[] };
+
+/** Keeps only menu ids (once each) with a clean reason; a reason carrying an unbacked figure drops that pick. */
+export function cleanPicks(v: unknown): Pick[] {
+  const out: Pick[] = [];
+  for (const p of Array.isArray(v) ? v : []) {
+    if (!p || typeof p !== "object") continue;
+    const id = (p as Record<string, unknown>).id, raw = (p as Record<string, unknown>).why;
+    if (!(MENU as readonly string[]).includes(id as string) || out.some((o) => o.id === id)) continue;
+    const why = typeof raw === "string" ? raw.replace(CONTROL, "").replace(/\s+/g, " ").trim().slice(0, MAX_WHY) : "";
+    if (!why || hasUnbackedClaim(why)) continue;
+    out.push({ id: id as MenuId, why });
+    if (out.length === MAX_PICKS) break;
+  }
+  return out;
+}
 
 /** Validates and tidies the model's JSON. Returns null when it is unusable. */
 export function parseReply(text: string): Reply | null {
@@ -212,9 +260,9 @@ export function parseReply(text: string): Reply | null {
     .map((s) => s.replace(CONTROL, "").trim())
     .filter((s) => s.length > 0 && s.length <= 80)
     .slice(0, 2);
-  if (topic === "off_topic") return { answer: OFF_TOPIC_ANSWER, topic, suggestions: OFF_TOPIC_SUGGESTIONS, cta: "none" };
-  if (hasUnbackedClaim(answer)) return { answer: UNSURE_ANSWER, topic, suggestions, cta: "book" };
-  return { answer, topic, suggestions, cta };
+  if (topic === "off_topic") return { answer: OFF_TOPIC_ANSWER, topic, suggestions: OFF_TOPIC_SUGGESTIONS, cta: "none", picks: [] };
+  if (hasUnbackedClaim(answer)) return { answer: UNSURE_ANSWER, topic, suggestions, cta: "book", picks: [] };
+  return { answer, topic, suggestions, cta, picks: cleanPicks(o.picks) };
 }
 
 /** SHA-256 of the visitor IP with a server-side salt: limits per visitor without storing the address. */

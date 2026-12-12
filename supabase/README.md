@@ -42,6 +42,11 @@ email or mobile to `lead-intake` (source `ask`) with the questions and the `sess
 Tests: `node --test supabase/tests/site-ask.test.mjs` (rules, no network). Live answers:
 `node supabase/scripts/site-ask-eval.mjs` after deploying (9 real questions, prints each answer, costs well under a cent).
 
+**Tailored picks (stage two).** When a visitor describes their business, the reply also carries `picks`: 2 to 4 ids from the
+fixed `MENU` in `site-ask/rules.ts`, each with a one-line reason. The model only chooses ids; card names and pictures live in
+`ask.js`, so it cannot invent a service. `cleanPicks` drops unknown ids, duplicates and any reason carrying a figure. Picked ids
+are logged in `site_questions.picks` (migration `0020_site_ask_picks.sql`) and the names are added to the lead summary.
+
 ## agent (the four hub assistants)
 
 `functions/agent/` (deployed `verify_jwt = false`; operator JWT checked by `requireOperator`). One

@@ -2,7 +2,7 @@
 // limit is checked before the model is called.
 //
 //   POST {question ≤400, session_id?, website?(honeypot)}   (body ≤4 KB)
-//     200 {ok:true, answer, topic, suggestions[2], cta:'audit'|'book'|'none'}
+//     200 {ok:true, answer, topic, suggestions[2], cta:'audit'|'book'|'none', picks:[{id, why}] (0-4, ids from the fixed menu)}
 //     200 {ok:false, error:'declined'|'bad_output'}
 //     400 bad_request · 403 forbidden (not called from the website) · 403 disabled · 429 rate_limited · 503 unavailable (no key, or monthly cap reached) · 502 ai_error
 //
@@ -71,7 +71,7 @@ Deno.serve(async (req) => {
         ip_hash: who, session_id: session, question, model: "none", topic: "off_topic", ok: verdict === "off_topic",
       });
       if (error) throw error;
-      return json(req, 200, { ok: true, answer: OFF_TOPIC_ANSWER, topic: "off_topic", suggestions: OFF_TOPIC_SUGGESTIONS, cta: "none" });
+      return json(req, 200, { ok: true, answer: OFF_TOPIC_ANSWER, topic: "off_topic", suggestions: OFF_TOPIC_SUGGESTIONS, cta: "none", picks: [] });
     }
 
     const spent = (month.data ?? []).reduce((s, r) => s + Number(r.cost_usd || 0), 0);
@@ -128,7 +128,7 @@ Deno.serve(async (req) => {
     const reply = parseReply(text);
     if (!reply) { await log({ ...usage, ok: false }); return json(req, 200, { ok: false, error: "bad_output" }); }
 
-    await log({ ...usage, ok: true, answer: reply.answer, topic: reply.topic, cta: reply.cta });
+    await log({ ...usage, ok: true, answer: reply.answer, topic: reply.topic, cta: reply.cta, picks: reply.picks.map((p) => p.id) });
     return json(req, 200, { ok: true, ...reply });
   } catch (e) {
     console.error("site-ask error", (e as Error).message);

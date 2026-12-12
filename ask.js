@@ -100,6 +100,42 @@
     })();
   }
 
+  // Stage two: the assistant picks ids from this fixed menu; names and pictures live here, never in the model's reply.
+  // Drawn pictures are simple sketches of the screen; the two photos are real builds.
+  function art(inner) { return '<svg viewBox="0 0 160 96" aria-hidden="true"><rect width="160" height="96" fill="#F6F7F8"/>' + inner + '</svg>'; }
+  var L = function (x, y, w, c) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="5" rx="2.5" fill="' + (c || "#D5D9DD") + '"/>'; };
+  var CARD = function (x, y, w, h) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="6" fill="#fff" stroke="#E3E6E9"/>'; };
+  var MENU = {
+    quoting: { t: "Quote builder", img: "work/img/thumb-quoting.jpg" },
+    os: { t: "Business operating system", img: "work/img/thumb-os.jpg" },
+    leads: { t: "Lead follow-up", svg: art(CARD(14, 12, 92, 20) + L(22, 19, 50) + CARD(54, 38, 92, 20) + L(62, 45, 60, "#0A0E11") + CARD(14, 64, 92, 20) + L(22, 71, 40) + '<circle cx="132" cy="22" r="8" fill="#16A34A"/><path d="M128 22l3 3 5-6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>') },
+    booking: { t: "Bookings and reminders", svg: art(CARD(18, 12, 124, 72) + L(28, 21, 40, "#0A0E11") + [0, 1, 2, 3, 4].map(function (i) { return [0, 1, 2].map(function (j) { var on = (i === 1 && j === 0) || (i === 3 && j === 1) || (i === 2 && j === 2); return '<rect x="' + (28 + i * 22) + '" y="' + (34 + j * 15) + '" width="17" height="10" rx="3" fill="' + (on ? "#2563EB" : "#EEF0F2") + '"/>'; }).join(""); }).join("")) },
+    invoicing: { t: "Invoice chasing", svg: art(CARD(40, 8, 80, 80) + L(50, 18, 34, "#0A0E11") + L(50, 32, 60) + L(50, 42, 60) + L(50, 52, 44) + '<rect x="50" y="66" width="38" height="13" rx="6.5" fill="#16A34A"/><path d="M61 72.5l3 3 6-6.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>') },
+    enquiries: { t: "Enquiry assistant", svg: art('<rect x="16" y="14" width="78" height="22" rx="11" fill="#fff" stroke="#E3E6E9"/>' + L(28, 22, 50) + '<rect x="62" y="42" width="82" height="22" rx="11" fill="#0A0E11"/>' + L(74, 50, 56, "#fff") + '<rect x="16" y="70" width="52" height="16" rx="8" fill="#fff" stroke="#E3E6E9"/>' + L(26, 75, 30)) },
+    admin: { t: "Admin automation", svg: art(CARD(12, 30, 44, 36) + L(20, 40, 28) + L(20, 51, 20) + CARD(104, 30, 44, 36) + L(112, 40, 28, "#0A0E11") + L(112, 51, 20) + '<path d="M64 48h30m-7-7l7 7-7 7" stroke="#2563EB" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>') },
+    data: { t: "Data in one place", svg: art(CARD(14, 10, 132, 76) + L(24, 20, 36, "#0A0E11") + [18, 30, 24, 40, 34, 48].map(function (h, i) { return '<rect x="' + (26 + i * 19) + '" y="' + (76 - h) + '" width="12" height="' + h + '" rx="3" fill="' + (i === 5 ? "#2563EB" : "#D5D9DD") + '"/>'; }).join("")) },
+    security: { t: "Security check-up", svg: art('<path d="M80 12l30 10v22c0 20-13 32-30 40-17-8-30-20-30-40V22z" fill="#fff" stroke="#E3E6E9" stroke-width="1.5"/><path d="M67 48l9 9 18-19" stroke="#16A34A" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>') },
+    media: { t: "Marketing content", svg: art(CARD(12, 14, 62, 68) + '<rect x="18" y="20" width="50" height="34" rx="4" fill="#EEF0F2"/><circle cx="32" cy="32" r="5" fill="#D97706"/><path d="M18 54l16-14 12 9 10-7 12 12z" fill="#D5D9DD"/>' + L(18, 62, 40) + L(18, 71, 28) + CARD(86, 14, 62, 68) + '<rect x="92" y="20" width="50" height="34" rx="4" fill="#0A0E11"/><path d="M112 30v14l12-7z" fill="#fff"/>' + L(92, 62, 40) + L(92, 71, 28)) },
+    future: { t: "Future-proofing plan", svg: art('<path d="M22 74h116" stroke="#E3E6E9" stroke-width="2"/><path d="M24 70c24-2 34-14 50-22s30-14 60-30" stroke="#0A0E11" stroke-width="2.5" fill="none" stroke-linecap="round"/>' + [[24, 70, "#D5D9DD"], [74, 48, "#D5D9DD"], [134, 18, "#2563EB"]].map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="6" fill="#fff" stroke="' + p[2] + '" stroke-width="3"/>'; }).join("")) }
+  };
+  var picked = [];   // titles recommended so far, sent with the lead so Tyler knows what was suggested
+  function picks(list) {
+    if (!Array.isArray(list)) return;
+    var w = el("div", "picks");
+    list.slice(0, 4).forEach(function (p) {
+      var m = p && MENU[p.id]; if (!m || typeof p.why !== "string") return;
+      var b = el("button", "pick"); b.type = "button";
+      var pic = el("span", "pic");
+      if (m.img) { var im = el("img"); im.src = m.img; im.alt = ""; im.loading = "lazy"; im.width = 480; im.height = 288; pic.appendChild(im); }
+      else pic.innerHTML = m.svg;                 // fixed markup from MENU above
+      b.appendChild(pic); b.appendChild(el("b", null, m.t)); b.appendChild(el("span", "why", p.why));
+      b.addEventListener("click", function () { ask("How would " + m.t.toLowerCase() + " work for my business?"); });
+      w.appendChild(b);
+      if (picked.indexOf(m.t) < 0) picked.push(m.t);
+    });
+    if (w.childElementCount) log.appendChild(w);
+  }
+
   // follow-up chips and CTA buttons are replaced each turn; the contact card stays pinned above the search bar
   function clearExtras() {
     [].slice.call(log.querySelectorAll(".follow,.ask-cta")).forEach(function (n) { n.remove(); });
@@ -126,7 +162,7 @@
     contactShown = true;
     var c = el("form", "ask-contact");
     c.setAttribute("novalidate", "");
-    c.appendChild(el("b", null, "Want this mapped out for your business?"));
+    c.appendChild(el("b", null, picked.length ? "Want the full plan for your business?" : "Want this mapped out for your business?"));
     c.appendChild(el("span", null, "Tyler will get in touch with a plan. Free, no obligation."));
     var row = el("div", "row");
     function field(name, ph, auto) { var i = el("input"); i.name = name; i.placeholder = ph; i.type = "text"; i.autocomplete = auto; i.maxLength = 160; i.setAttribute("aria-label", ph); row.appendChild(i); return i; }
@@ -142,7 +178,7 @@
       if (!name) { msg.textContent = "Please add your name."; fn.focus(); return; }
       if (!contact) { msg.textContent = "Add an email or mobile so Tyler can reach you."; fc.focus(); return; }
       btn.disabled = true; msg.textContent = "";
-      var summary = "Asked on the homepage assistant (session " + session + "):\n" + asked.slice(-8).map(function (q) { return "- " + q; }).join("\n");
+      var summary = "Asked on the homepage assistant (session " + session + "):\n" + asked.slice(-8).map(function (q) { return "- " + q; }).join("\n") + (picked.length ? "\nSuggested to them: " + picked.join(", ") : "");
       fetch(LEAD_INTAKE, { method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name: name, email: isEmail ? contact : "", phone: isEmail ? "" : contact, source: "ask", summary: summary, website: trap.value }) })
         .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
@@ -191,7 +227,11 @@
     if (d && d.ok && d.answer) {
       var onTopic = d.topic !== "off_topic";
       if (onTopic) asked.push(q);
-      typeOut(box, d.answer, function () { followUps(d.suggestions); if (onTopic) { if (!contactShown) contactCard(); else cta(d.cta); } scroll(); settle(); setBusy(false); input.focus({ preventScroll: true }); });
+      // the cards carry the detail and the contact card carries the invitation, so only the lead-in line is shown
+      var hasPicks = onTopic && Array.isArray(d.picks) && d.picks.some(function (p) { return p && MENU[p.id]; });
+      var lead = d.answer.split(/\n+/).filter(function (l) { return l.trim() && !/^\s*[-•*]\s+/.test(l); })[0];
+      var text = hasPicks && lead ? lead.trim().replace(/:$/, ".") : d.answer;
+      typeOut(box, text, function () { if (onTopic) picks(d.picks); followUps(d.suggestions); if (onTopic) { if (!contactShown) contactCard(); else cta(d.cta); } scroll(); settle(); setBusy(false); input.focus({ preventScroll: true }); });
       return;
     }
     if (FALLBACK[q]) {

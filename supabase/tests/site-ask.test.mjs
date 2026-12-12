@@ -17,7 +17,7 @@ test("parseReply validates and tidies model output", () => {
   assert.equal(parseReply("not json"), null);
   assert.equal(parseReply(JSON.stringify({ answer: "", topic: "media", suggestions: [], cta: "none" })), null);
   const r = parseReply(JSON.stringify({ answer: " Yes. ", topic: "bogus", suggestions: ["a", "", "b", "c", "x".repeat(90)], cta: "sell" }));
-  assert.deepEqual(r, { answer: "Yes.", topic: "other", suggestions: ["a", "b"], cta: "none" });
+  assert.deepEqual(r, { answer: "Yes.", topic: "other", suggestions: ["a", "b"], cta: "none", picks: [] });
   assert.equal(parseReply(JSON.stringify({ answer: "ok", topic: "quoting", suggestions: [], cta: "book" })).cta, "book");
 });
 
@@ -106,7 +106,7 @@ test("ipHash is stable, salted and never the address", async () => {
 test("prompt and schema cover the services and forbid prices", () => {
   for (const s of ["Cyber security", "Media generation", "Future-proofing", "Data collation", "Quoting tools", "AI agents"]) assert.ok(SYSTEM.includes(s), s);
   assert.match(SYSTEM, /Never quote a price/);
-  assert.deepEqual(SCHEMA.required, ["answer", "topic", "suggestions", "cta"]);
+  assert.deepEqual(SCHEMA.required, ["answer", "topic", "suggestions", "cta", "picks"]);
   assert.equal(SCHEMA.additionalProperties, false);
 });
 
@@ -133,4 +133,29 @@ test("prompt keeps it a business tool", () => {
   assert.match(SYSTEM, /off_topic/);
   assert.match(SYSTEM, /professional, polite/);
   assert.match(SYSTEM, /at most 60 words/);
+});
+
+test("picks: only menu ids, once each, capped, reasons with figures dropped", async () => {
+  const { cleanPicks, parseReply, MENU, MAX_PICKS } = await import("../functions/site-ask/rules.ts");
+  const picks = cleanPicks([
+    { id: "quoting", why: "Quotes for bathroom jobs go out the same day." },
+    { id: "quoting", why: "Duplicate." },
+    { id: "made_up", why: "Not on the menu." },
+    { id: "leads", why: "Saves 30% of your time." },
+    { id: "booking", why: "  Customers book   a van online. " },
+    { id: "invoicing", why: "" },
+    { id: "data", why: "Jobs and invoices in one place." },
+    { id: "os", why: "One screen for the business." },
+    { id: "media", why: "Posts of finished jobs." },
+  ]);
+  assert.deepEqual(picks.map((p) => p.id), ["quoting", "booking", "data", "os"]);
+  assert.equal(picks.length, MAX_PICKS);
+  assert.equal(picks[1].why, "Customers book a van online.");
+  assert.deepEqual(cleanPicks("nope"), []);
+  assert.ok(MENU.includes("security") && MENU.includes("future"));
+  const r = parseReply(JSON.stringify({ answer: "Here is where we would start.", topic: "automation", suggestions: ["a", "b"], cta: "audit", picks: [{ id: "quoting", why: "Faster quotes." }] }));
+  assert.deepEqual(r.picks, [{ id: "quoting", why: "Faster quotes." }]);
+  const off = parseReply(JSON.stringify({ answer: "x", topic: "off_topic", suggestions: [], cta: "none", picks: [{ id: "quoting", why: "y" }] }));
+  assert.deepEqual(off.picks, []);
+  assert.deepEqual(parseReply(JSON.stringify({ answer: "Fine.", topic: "other", suggestions: [], cta: "none" })).picks, []);
 });
