@@ -4,21 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Wise AI: Security Policy</title>
-<meta name="description" content="How Wise AI Solutions protects your systems and data: Australian-first providers, the Essential Eight baseline, AI-specific threats and what happens if something goes wrong.">
+<meta name="description" content="How Wise AI Solutions protects your systems and data: Australian-hosted where possible, the ACSC small business baseline, AI-specific risks and what happens if something goes wrong.">
 <link rel="canonical" href="https://wise-ai.au/security.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Wise AI">
 <meta property="og:locale" content="en_AU">
 <meta property="og:url" content="https://wise-ai.au/security.html">
 <meta property="og:title" content="Wise AI: Security Policy">
-<meta property="og:description" content="How Wise AI Solutions protects your systems and data: Australian-first providers, the Essential Eight baseline, AI-specific threats and what happens if something goes wrong.">
+<meta property="og:description" content="How Wise AI Solutions protects your systems and data: Australian-hosted where possible, the ACSC small business baseline, AI-specific risks and what happens if something goes wrong.">
 <meta property="og:image" content="https://wise-ai.au/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Wise AI: your existing business tools connected into one live screen">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Wise AI: Security Policy">
-<meta name="twitter:description" content="How Wise AI Solutions protects your systems and data: Australian-first providers, the Essential Eight baseline, AI-specific threats and what happens if something goes wrong.">
+<meta name="twitter:description" content="How Wise AI Solutions protects your systems and data: Australian-hosted where possible, the ACSC small business baseline, AI-specific risks and what happens if something goes wrong.">
 <meta name="twitter:image" content="https://wise-ai.au/og-image.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
@@ -57,61 +57,63 @@
         <div class="updated" data-reveal>Last updated 16 December 2026</div>
 
         <div class="legal-note" data-reveal>
-          <strong>The short version:</strong> I build systems that run inside your business, so I hold myself to the Australian Government&#39;s security baseline, the Australian Signals Directorate&#39;s Essential Eight. I prefer Australian-based services, I plan for the newest AI-driven threats, and I tell you quickly if anything goes wrong.
+          <strong>The short version:</strong> Wise AI Solutions is one person, so only I can reach client systems. I follow the Australian Cyber Security Centre&#39;s advice for small businesses, I keep client data in Australia where I can, and I tell you quickly if something goes wrong.
         </div>
 
-        <!-- Tyler to confirm each practice below is true today before merge. Remove any that are not. -->
+        <!-- Items marked CONFIRM in the PR description must be true before merge. -->
 
         <h2 data-reveal>Who is responsible</h2>
 
-        <p data-reveal>Tyler Wise is accountable for security across Wise AI Solutions and every system I build. I review this policy every six months and after any incident.</p>
+        <p data-reveal>Tyler Wise is accountable for security across Wise AI Solutions and every system I build. I have no staff or contractors. If that changes, anyone who works with me will sign a confidentiality agreement and follow this policy before they get any access.</p>
 
-        <h2 data-reveal>Australian first</h2>
+        <h2 data-reveal>Where data lives</h2>
 
-        <p data-reveal>I prefer Australian-owned or Australian-hosted services, and client systems I host run on servers in Sydney. I use an overseas service only when no suitable Australian option exists, and only if it holds a recognised security certification such as ISO 27001 or SOC 2 and offers strong data protection terms. I tell clients which services touch their data before I use them.</p>
+        <p data-reveal>I prefer Australian-hosted services. Databases I run for clients and for my own enquiries are in Supabase&#39;s Sydney region, and are encrypted at rest and in transit. Where no suitable Australian option exists, I use an established overseas provider that publishes independent security certifications such as ISO 27001 or SOC 2. I tell clients which services will touch their data before I use them.</p>
 
-        <h2 data-reveal>My baseline: the Essential Eight</h2>
+        <h2 data-reveal>My accounts and devices</h2>
+
+        <p data-reveal>I follow the Australian Cyber Security Centre&#39;s small business guidance and use the Essential Eight as my reference point. For a one-person business that means:</p>
 
         <ul data-reveal>
-          <li><strong>Multi-factor sign-in:</strong> on every business and client account, using an authenticator app or passkey rather than SMS</li>
-          <li><strong>Patching applications:</strong> automatic updates, with critical fixes applied within 48 hours</li>
-          <li><strong>Patching operating systems:</strong> automatic updates on all work devices, and no unsupported systems</li>
-          <li><strong>Restricting admin access:</strong> separate admin accounts, and admin access to client systems only for as long as a job needs</li>
-          <li><strong>Application control:</strong> only approved software on work devices</li>
-          <li><strong>Office macros:</strong> blocked unless signed and needed</li>
-          <li><strong>Application hardening:</strong> browsers and apps locked down, with unneeded features and plugins turned off</li>
-          <li><strong>Backups:</strong> daily automated backups of client systems I host, stored separately and restore-tested every quarter</li>
+          <li><strong>Multi-factor sign-in</strong> on every business account, using an authenticator app or passkey where the service offers one</li>
+          <li><strong>A password manager</strong> for every password, with no shared or reused passwords</li>
+          <li><strong>Automatic updates</strong> on my computers, phone and apps, and no devices that no longer get security updates</li>
+          <li><strong>Encrypted, locked devices</strong> that can be wiped remotely if lost or stolen</li>
+          <li><strong>Trusted software only:</strong> I install apps and code packages from known sources, with automated alerts for known security flaws in code I maintain</li>
         </ul>
 
-        <h2 data-reveal>Protecting data</h2>
-
-        <p data-reveal>Data is encrypted in transit and at rest. Passwords and keys live in a password manager or secret store, never in code. Each client has separate credentials, and I use the least access each job needs.</p>
-
-        <h2 data-reveal>Newer threats, including AI-driven ones</h2>
+        <h2 data-reveal>Client systems</h2>
 
         <ul data-reveal>
-          <li><strong>Prompt injection:</strong> AI tools I build treat emails, web pages and documents as information, not instructions. An AI tool cannot send, pay or delete anything without a person approving it.</li>
-          <li><strong>Leaks to AI providers:</strong> I use business-grade AI accounts that do not train on customer data, and I keep passwords and keys out of prompts.</li>
-          <li><strong>AI phishing and deepfake scams:</strong> any request to change bank details or make an urgent payment is checked by calling a known number, never by replying to the message.</li>
-          <li><strong>Software supply chain:</strong> I use well-known software packages, with automated alerts for known vulnerabilities in my code.</li>
-          <li><strong>Ransomware:</strong> backups are kept separate from the systems they protect, so they can be restored without paying. I do not pay ransoms.</li>
+          <li>Separate logins for each client, and never shared passwords</li>
+          <li>The least access each job needs, removed when the job is done</li>
+          <li>Passwords and keys kept in a password manager or secret store, never in code or in AI prompts</li>
+          <li>Client databases I run are backed up every day, and I test a restore at least once a year</li>
+        </ul>
+
+        <h2 data-reveal>AI-specific risks</h2>
+
+        <ul data-reveal>
+          <li><strong>Tricked AI tools:</strong> AI tools I build treat emails, web pages and documents as information, not instructions, and cannot send, pay or delete anything without a person approving it.</li>
+          <li><strong>Data sent to AI providers:</strong> client data only goes into AI services that do not train on it.</li>
+          <li><strong>AI scams and fake invoices:</strong> any request to change bank details or make an urgent payment is checked by phoning a number I already know, never by replying to the message.</li>
         </ul>
 
         <h2 data-reveal>If something goes wrong</h2>
 
-        <p data-reveal>I contain the problem, work out what was affected, and tell affected clients within 48 hours. I help clients decide whether to notify the Office of the Australian Information Commissioner and to report to the Australian Cyber Security Centre through ReportCyber.</p>
+        <p data-reveal>I will contain the problem, work out what was affected, and tell any affected client as soon as I can, and within 72 hours of confirming it. I will help clients decide whether to notify the Office of the Australian Information Commissioner, and report the incident to the Australian Cyber Security Centre through ReportCyber. I will not pay a ransom.</p>
 
-        <h2 data-reveal>People and suppliers</h2>
-
-        <p data-reveal>I complete security training every year. Any contractor signs a confidentiality agreement and follows this policy. I check each new supplier&#39;s security before I use it.</p>
-
-        <h2 data-reveal>When an engagement ends</h2>
+        <h2 data-reveal>When a job ends</h2>
 
         <p data-reveal>I remove my access, return client data in a usable format, and delete my copies within 30 days unless the client asks me to keep running the service.</p>
 
-        <h2 data-reveal>Report a concern</h2>
+        <h2 data-reveal>Report a security problem</h2>
 
-        <p data-reveal>If you think you have found a security problem with anything I run, email <a href="mailto:tyler@wise-ai.au">tyler@wise-ai.au</a>. See also my <a href="privacy.html">privacy policy</a> and <a href="ai-use.html">AI use statement</a>.</p>
+        <p data-reveal>If you think you have found a security problem with anything I run, email <a href="mailto:tyler@wise-ai.au">tyler@wise-ai.au</a>. I will reply within two business days. Please do not test my systems in ways that could harm them or anyone&#39;s data.</p>
+
+        <h2 data-reveal>Review</h2>
+
+        <p data-reveal>I review this policy at least once a year and after any incident. See also my <a href="privacy.html">privacy policy</a> and <a href="ai-use.html">AI use statement</a>.</p>
       </div>
     </section>
   </div>
