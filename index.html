@@ -780,6 +780,31 @@ footer b{color:var(--ink);font-weight:600}
   .vx .pal .out{opacity:1}
   .vx .pal .bars .g i{transform:none!important}
 }
+/* ---------- how I work: safe forward deployed engineering ---------- */
+.wise{background:var(--mist);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.wsteps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
+.wstep{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:var(--s3);box-shadow:var(--shadow)}
+.wstep .n{font-family:'Archivo';font-weight:900;font-size:12px;letter-spacing:.14em;color:var(--faint)}
+.wstep h3{font-family:'Archivo';font-weight:700;font-size:18px;letter-spacing:-.01em;color:var(--ink);margin-top:var(--s1)}
+.wstep p{color:var(--muted);font-size:15px;line-height:1.55;margin-top:var(--s1)}
+.wsafe{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3);margin-top:var(--s3)}
+.wcard{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:var(--s5);box-shadow:var(--shadow)}
+.wlist{list-style:none;margin-top:var(--s3);display:grid;gap:12px}
+.wlist li{position:relative;padding-left:28px;color:var(--body);font-size:15px;line-height:1.5}
+.wlist li::before{content:"";position:absolute;left:0;top:3px;width:16px;height:16px;border-radius:50%;background:var(--ink)}
+.wlist li::after{content:"";position:absolute;left:5px;top:6px;width:6px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.wmore{display:inline-block;margin-top:var(--s3);font-size:14px;font-weight:600;color:var(--ink);border-bottom:1px solid var(--line)}
+.wmore:hover{border-color:var(--ink)}
+.wproof{background:var(--void);border-color:var(--void);color:#fff}
+.wproof .eyebrow{color:var(--silver)}
+.wproof h3{font-family:'Archivo';font-weight:900;font-size:clamp(22px,2.4vw,28px);line-height:1.1;letter-spacing:-.02em;margin-top:var(--s2)}
+.wproof p{color:var(--chrome);font-size:15px;margin-top:var(--s2)}
+.wstat{display:flex;align-items:baseline;gap:var(--s2);margin-top:var(--s3);padding-top:var(--s3);border-top:1px solid var(--steel)}
+.wstat b{font-family:'Archivo';font-weight:900;font-size:clamp(34px,4vw,48px);line-height:1;white-space:nowrap}
+.wstat span{color:var(--silver);font-size:14px;line-height:1.4}
+.wise .ctas{justify-content:center;margin-top:var(--s5)}
+@media(max-width:860px){.wsteps{grid-template-columns:1fr 1fr}.wsafe{grid-template-columns:1fr}}
+@media(max-width:560px){.wsteps{grid-template-columns:1fr}.wcard{padding:var(--s3)}}
 </style>
 </head>
 <body>
@@ -789,6 +814,7 @@ footer b{color:var(--ink);font-weight:600}
   <div class="links">
     <a class="l" href="#story">The system</a>
     <a class="l" href="#ladder">What I build</a>
+    <a class="l" href="#wise">How I work</a>
     <a class="l" href="agents.html">AI Agents</a>
     <a class="l keep" href="work.html">Work</a>
     <a class="cta" href="quiz.html">Free audit</a>
@@ -1133,6 +1159,51 @@ footer b{color:var(--ink);font-weight:600}
     </div>
   </section>
 
+  <!-- ===== HOW I WORK: forward deployed engineering, done wisely ===== -->
+  <section class="sec wise" id="wise" aria-labelledby="wise-h">
+    <div class="wrap">
+      <div class="sec-head" data-r>
+        <span class="eyebrow">Forward deployed engineering, done wisely</span>
+        <h2 class="h-l" id="wise-h">I work inside your business. <span class="dim">Carefully.</span></h2>
+        <p class="lede">Forward deployed engineering means the engineer works inside your business, not from a distance, and builds what the real work needs. I do it one safe step at a time: your data stays tight, your team stays in charge, and nothing changes until you say yes.</p>
+      </div>
+
+      <ol class="wsteps" data-r>
+        <li class="wstep"><span class="n">01</span><h3>Sit with your team</h3><p>I learn how the work really runs, from the people doing it. Where time goes, and where data gets re-typed.</p></li>
+        <li class="wstep"><span class="n">02</span><h3>Rank by risk</h3><p>Each job is scored on time saved and what it would cost to get wrong. Low risk, high value goes first. Some things are left alone on purpose.</p></li>
+        <li class="wstep"><span class="n">03</span><h3>Build on your accounts</h3><p>Your tools stay, and you own what I build. No lock-in, nothing ripped out.</p></li>
+        <li class="wstep"><span class="n">04</span><h3>You approve</h3><p>AI drafts, sorts and suggests. A person approves anything that is sent, paid or deleted, and can pause it at any time.</p></li>
+        <li class="wstep"><span class="n">05</span><h3>One step at a time</h3><p>Each piece goes live, gets tested on real work, and earns its keep before the next one starts.</p></li>
+        <li class="wstep"><span class="n">06</span><h3>Stay accountable</h3><p>I look after it after launch. Local, in Brisbane, and a phone call away.</p></li>
+      </ol>
+
+      <div class="wsafe">
+        <div class="wcard" data-r>
+          <span class="eyebrow">Your data, handled with care</span>
+          <ul class="wlist">
+            <li>Only the access each job needs, with separate logins, removed when the job ends.</li>
+            <li>Australian-hosted services first. You know which services touch your data before I use them.</li>
+            <li>Your data only goes into AI services that don't train on it.</li>
+            <li>Any assistant I build says it's AI, and hands over to a person when asked.</li>
+            <li>A list of every AI tool in your business, what it touches, and how to switch it off.</li>
+          </ul>
+          <a class="wmore" href="privacy.html">Read my privacy policy</a>
+        </div>
+        <div class="wcard wproof" data-r>
+          <span class="eyebrow">Built from the inside · SiteWise</span>
+          <h3>One app for a concreting business, built on the job.</h3>
+          <p>I worked with the crew and the office, then built one app for timesheets, jobs, pours, vehicles, equipment and costs. It replaced separate timesheet and project tracking services, for less.</p>
+          <div class="wstat"><b>10+ hrs</b><span>a week saved across supervisors and admin, as reported by the owner</span></div>
+        </div>
+      </div>
+
+      <div class="ctas" data-r>
+        <a class="btn btn-primary" href="quiz.html">Start with the free audit</a>
+        <a class="btn btn-ghost" href="book.html">Book a 15 minute call</a>
+      </div>
+    </div>
+  </section>
+
   <!-- ===== NUMBERS ===== -->
   <section class="numbers" id="numbers" aria-labelledby="num-h">
     <div class="wrap">
@@ -1212,7 +1283,7 @@ footer b{color:var(--ink);font-weight:600}
       <div>
         <span class="eyebrow" data-r>Who builds it</span>
         <h2 class="h-l" data-r>Tyler Wise. <span class="dim">Brisbane.</span></h2>
-        <p data-r>I build every system myself, <b>on your existing tools and accounts</b>, and stay accountable for it after it's live. Accurate by design, with a human in the loop where it matters.</p>
+        <p data-r>I build every system myself, <b>working inside your business, on your existing tools and accounts</b>, and stay accountable for it after it's live. Accurate by design, with a human in the loop where it matters.</p>
         <p data-r>You keep running the business. I make the technology earn its keep.</p>
         <div class="facts" data-r><span>Local</span><span>Embedded</span><span>Accountable</span></div>
       </div>
