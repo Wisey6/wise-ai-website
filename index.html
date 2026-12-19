@@ -780,6 +780,86 @@ footer b{color:var(--ink);font-weight:600}
   .vx .pal .out{opacity:1}
   .vx .pal .bars .g i{transform:none!important}
 }
+/* ---------- how I work: forward deployed engineering, shown ---------- */
+.wise{background:var(--mist);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.scenes{display:grid;gap:var(--s8)}
+.scene{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:var(--s8);align-items:center}
+.scene.flip .vis{order:2}
+.say h3{font-family:'Archivo';font-weight:900;font-size:clamp(26px,3vw,40px);line-height:1.05;letter-spacing:-.025em;color:var(--ink);margin-top:var(--s2)}
+.say p{color:var(--muted);font-size:17px;margin-top:var(--s2);max-width:28em}
+.vis{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow-lg);padding:var(--s5);min-height:300px;overflow:hidden}
+/* scene 1: the mess */
+.vsite{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);align-items:start;background:var(--mist2)}
+.paper{background:#FFFDF6;border:1px solid #EAE3CF;border-radius:6px;padding:16px;transform:rotate(-2.5deg);box-shadow:var(--shadow);display:grid;gap:8px;font-size:14px;color:var(--body)}
+.paper b{font-family:'Archivo';font-size:13px;color:var(--ink)}
+.paper span{display:flex;justify-content:space-between;border-bottom:1px dashed #E0D8C0;padding-bottom:4px}
+.paper i{font-style:normal}.paper .x{text-decoration:line-through;color:var(--rose)}
+.paper .scrawl{font-family:'Bradley Hand','Segoe Print','Marker Felt',cursive;color:var(--blue)}
+.sms{display:grid;gap:6px;transform:rotate(1.5deg)}
+.sms span{font-size:13px;padding:8px 12px;border-radius:16px;max-width:90%;line-height:1.3}
+.sms .in{background:var(--paper);border:1px solid var(--line);justify-self:start}
+.sms .out{background:var(--blue);color:#fff;justify-self:end}
+.sheet{grid-column:1/-1;display:grid;grid-template-columns:1fr 90px;background:var(--paper);border:1px solid var(--line);border-radius:6px;font-size:13px;transform:rotate(-1deg);max-width:300px}
+.sheet span{padding:6px 10px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+.sheet .err{color:var(--rose);font-weight:600}
+/* scene 2: risk map */
+.vmap{padding:var(--s5) var(--s5) 56px 56px}
+.vmap .grid{position:relative;height:260px;border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);
+  background:linear-gradient(var(--line2) 1px,transparent 1px) 0 0/100% 25%,linear-gradient(90deg,var(--line2) 1px,transparent 1px) 0 0/25% 100%}
+.vmap .zone{position:absolute;left:0;top:0;width:42%;height:48%;background:rgba(22,163,74,.10);border:1px dashed var(--up);border-radius:0 0 12px 0;
+  font-family:'Archivo';font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#15803D;padding:8px}
+.dot{position:absolute;transform:translate(-8px,8px);display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap}
+.dot::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--faint);flex:none}
+.dot.on::before{background:var(--ink)}
+.dot.ring::before{background:var(--paper);border:2px solid var(--ink)}
+.dot.off{color:var(--faint);text-decoration:line-through}
+.dot.off::before{background:var(--paper);border:2px dashed var(--faint)}
+.ax{position:absolute;font-size:12px;color:var(--muted);font-weight:600}
+.ax.x{bottom:18px;left:56px}
+.ax.y{left:14px;bottom:56px;transform:rotate(-90deg);transform-origin:left bottom;white-space:nowrap}
+/* scene 3: phone */
+.vphone{display:flex;justify-content:center;background:var(--void);border-color:var(--void)}
+.phone{width:min(300px,100%);background:#151b20;border:1px solid var(--steel);border-radius:32px;padding:28px 16px 20px;display:grid;gap:12px}
+.note{background:rgba(255,255,255,.96);border-radius:18px;padding:14px;display:grid;gap:4px;color:var(--ink)}
+.note small{font-size:11px;color:var(--muted);font-weight:600}
+.note b{font-family:'Archivo';font-size:15px}
+.note span{font-size:13px;color:var(--body);line-height:1.4}
+.acts{display:flex;gap:8px;margin-top:8px}
+.acts em{flex:1;text-align:center;font-style:normal;font-size:13px;font-weight:600;padding:8px;border-radius:999px;border:1px solid var(--line)}
+.acts .ok{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:0 0 0 4px rgba(255,255,255,.25)}
+.done{font-size:13px;color:#86EFAC;text-align:center}
+.pause{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--chrome);border-top:1px solid var(--steel);padding-top:12px}
+.pause i{width:40px;height:22px;border-radius:999px;background:var(--up);position:relative}
+.pause i::after{content:"";position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff}
+/* scene 4: rollout */
+.vroll{display:grid;gap:14px;align-content:center}
+.vroll .row{display:grid;grid-template-columns:130px minmax(0,1fr) 70px;align-items:center;gap:12px;font-size:14px;font-weight:600;color:var(--ink)}
+.vroll .row i{height:10px;border-radius:999px;background:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.vroll .row em{font-style:normal;font-size:12px;text-align:center;padding:4px 0;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.vroll .live{background:rgba(22,163,74,.12);border-color:transparent;color:#15803D}
+.vroll .test{background:rgba(217,119,6,.12);border-color:transparent;color:#B45309}
+.vroll .own{margin-top:var(--s2);padding-top:var(--s2);border-top:1px solid var(--line);font-size:13px;color:var(--muted);text-align:center}
+/* result + safeguards */
+.wres{margin-top:var(--s8);background:var(--void);color:#fff;border-radius:28px;padding:var(--s5) var(--s8);display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s5);align-items:center}
+.wres div{display:flex;align-items:baseline;gap:var(--s2)}
+.wres b{font-family:'Archivo';font-weight:900;font-size:clamp(48px,7vw,96px);line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.wres span{color:var(--silver);font-size:15px;max-width:14em;line-height:1.4}
+.wres p{color:var(--chrome);font-size:17px}
+.wsafe{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s1);margin-top:var(--s5)}
+.wsafe li{font-size:14px;font-weight:600;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:8px 16px}
+.wsafe li::before{content:"✓ ";color:#15803D}
+.wnote{text-align:center;font-size:13px;color:var(--muted);margin-top:var(--s2)}
+.wnote a{color:var(--ink);font-weight:600;border-bottom:1px solid var(--line)}
+.wise .ctas{justify-content:center;margin-top:var(--s5)}
+@media(max-width:860px){
+  .scene{grid-template-columns:1fr;gap:var(--s3)}.scene.flip .vis{order:0}
+  .wres{grid-template-columns:1fr;padding:var(--s5)}
+}
+@media(max-width:480px){
+  .vis{padding:var(--s3)}.vsite{grid-template-columns:1fr}
+  .vmap{padding:var(--s3) var(--s3) 48px 44px}.vmap .grid{height:220px}.dot{font-size:12px}
+  .vroll .row{grid-template-columns:96px minmax(0,1fr) 62px;font-size:13px}
+}
 </style>
 </head>
 <body>
@@ -789,6 +869,7 @@ footer b{color:var(--ink);font-weight:600}
   <div class="links">
     <a class="l" href="#story">The system</a>
     <a class="l" href="#ladder">What I build</a>
+    <a class="l" href="#wise">How I work</a>
     <a class="l" href="agents.html">AI Agents</a>
     <a class="l keep" href="work.html">Work</a>
     <a class="cta" href="quiz.html">Free audit</a>
@@ -1133,6 +1214,123 @@ footer b{color:var(--ink);font-weight:600}
     </div>
   </section>
 
+  <!-- ===== HOW I WORK: forward deployed engineering, shown on a real job ===== -->
+  <section class="sec wise" id="wise" aria-labelledby="wise-h">
+    <div class="wrap">
+      <div class="sec-head" data-r>
+        <span class="eyebrow">Forward deployed engineering, done wisely</span>
+        <h2 class="h-l" id="wise-h">I work inside your business. <span class="dim">Here's what that looks like.</span></h2>
+        <p class="lede">One real build, a concreting business, from first visit to running.</p>
+      </div>
+
+      <div class="scenes">
+        <!-- 1 on site -->
+        <div class="scene" data-r>
+          <div class="vis vsite" aria-hidden="true">
+            <div class="paper">
+              <b>Timesheet · wk 49</b>
+              <span>Mon <i>7:00 to 3:30</i></span>
+              <span>Tue <i class="x">6:30 to ?</i></span>
+              <span>Wed <i class="scrawl">see Dave</i></span>
+            </div>
+            <div class="sms">
+              <span class="in">Who's on the Elm St pour tmrw?</span>
+              <span class="in">me? or Dave</span>
+              <span class="out">??</span>
+            </div>
+            <div class="sheet">
+              <span>Ute 2 rego</span><span class="err">#REF!</span>
+              <span>Pump hire</span><span>?</span>
+            </div>
+          </div>
+          <div class="say">
+            <span class="eyebrow">First, on site</span>
+            <h3>I start where the work happens.</h3>
+            <p>Time with the crew and the office. Paper timesheets, group texts and spreadsheets that never match.</p>
+          </div>
+        </div>
+
+        <!-- 2 rank by risk -->
+        <div class="scene flip" data-r>
+          <div class="vis vmap" aria-hidden="true">
+            <div class="grid">
+              <span class="zone">Start here</span>
+              <span class="dot on" style="left:16%;bottom:78%">Timesheets</span>
+              <span class="dot on" style="left:30%;bottom:60%">Pour schedule</span>
+              <span class="dot" style="left:46%;bottom:44%">Vehicles &amp; gear</span>
+              <span class="dot ring" style="left:64%;bottom:56%">Quotes</span>
+              <span class="dot off" style="left:74%;bottom:28%">Payroll</span>
+            </div>
+            <span class="ax y">Time saved</span>
+            <span class="ax x">Risk if it goes wrong</span>
+          </div>
+          <div class="say">
+            <span class="eyebrow">Then, rank it</span>
+            <h3>Safe wins first.</h3>
+            <p>Every job is scored on time saved and what it costs to get wrong. Payroll stays where it is, on purpose.</p>
+          </div>
+        </div>
+
+        <!-- 3 approval -->
+        <div class="scene" data-r>
+          <div class="vis vphone" aria-hidden="true">
+            <div class="phone">
+              <div class="note">
+                <small>SiteWise · now</small>
+                <b>Elm St pour, 6am tomorrow</b>
+                <span>4 crew booked, pump confirmed. Send the crew their details?</span>
+                <div class="acts"><em class="ok">Approve</em><em>Edit</em></div>
+              </div>
+              <div class="done">✓ Sent to 4 crew, after you approved</div>
+              <div class="pause"><span>Assistant</span><i></i></div>
+            </div>
+          </div>
+          <div class="say">
+            <span class="eyebrow">Then, you stay in charge</span>
+            <h3>Nothing goes out without your tap.</h3>
+            <p>It drafts and suggests. You approve anything sent, paid or deleted, and can pause it any time.</p>
+          </div>
+        </div>
+
+        <!-- 4 staged -->
+        <div class="scene flip" data-r>
+          <div class="vis vroll" aria-hidden="true">
+            <div class="row"><span>Timesheets</span><i style="width:100%"></i><em class="live">Live</em></div>
+            <div class="row"><span>Jobs &amp; pours</span><i style="width:100%"></i><em class="live">Live</em></div>
+            <div class="row"><span>Vehicles &amp; gear</span><i style="width:72%"></i><em class="test">Testing</em></div>
+            <div class="row"><span>Costs &amp; funds</span><i style="width:30%"></i><em>Next</em></div>
+            <div class="own">Your accounts · you own it</div>
+          </div>
+          <div class="say">
+            <span class="eyebrow">Then, one piece at a time</span>
+            <h3>Each part earns its keep.</h3>
+            <p>It goes live, gets tested on real jobs, then the next part starts. All on your own accounts.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- result -->
+      <div class="wres" data-r>
+        <div><b>10+ hrs</b><span>a week saved across supervisors and admin, as reported by the owner</span></div>
+        <p>One app replaced separate timesheet and project tracking services, for less.</p>
+      </div>
+
+      <ul class="wsafe" data-r aria-label="How your data is handled">
+        <li>Only the access each job needs</li>
+        <li>Australian-hosted first</li>
+        <li>Never used to train AI</li>
+        <li>Assistants say they're AI</li>
+        <li>Every tool has an off switch</li>
+      </ul>
+      <p class="wnote" data-r>Screens are illustrations of the build, with names changed. <a href="privacy.html">How I handle your data</a></p>
+
+      <div class="ctas" data-r>
+        <a class="btn btn-primary" href="quiz.html">Start with the free audit</a>
+        <a class="btn btn-ghost" href="book.html">Book a 15 minute call</a>
+      </div>
+    </div>
+  </section>
+
   <!-- ===== NUMBERS ===== -->
   <section class="numbers" id="numbers" aria-labelledby="num-h">
     <div class="wrap">
@@ -1212,7 +1410,7 @@ footer b{color:var(--ink);font-weight:600}
       <div>
         <span class="eyebrow" data-r>Who builds it</span>
         <h2 class="h-l" data-r>Tyler Wise. <span class="dim">Brisbane.</span></h2>
-        <p data-r>I build every system myself, <b>on your existing tools and accounts</b>, and stay accountable for it after it's live. Accurate by design, with a human in the loop where it matters.</p>
+        <p data-r>I build every system myself, <b>working inside your business, on your existing tools and accounts</b>, and stay accountable for it after it's live. Accurate by design, with a human in the loop where it matters.</p>
         <p data-r>You keep running the business. I make the technology earn its keep.</p>
         <div class="facts" data-r><span>Local</span><span>Embedded</span><span>Accountable</span></div>
       </div>
